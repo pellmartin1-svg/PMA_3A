@@ -17,3 +17,7 @@ output/
 3A_time_series_momentum.pdf
 3A_*.pdf
 PMA_Session_1.pdf
+
+# local only: raw French files and the script that builds pma3a_data.RData
+data_raw/
+prep_data.R

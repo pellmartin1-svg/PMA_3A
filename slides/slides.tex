@@ -1,0 +1,715 @@
+% Betting against beta in U.S. industries -- PMA assignment 3A
+% Build: run Rscript main.R first (writes ../output), then in slides/: pdflatex slides.tex (twice). Needs the two wu_*.png logos here.
+% Figures and tables come from ../output, so rerunning main.R updates the slides.
+
+\documentclass[10pt, aspectratio=1610, t]{beamer}
+
+\usepackage{appendixnumberbeamer}
+\usepackage[T1]{fontenc}
+\usepackage{charter}                  % serif for titles
+\usepackage[scaled=0.92]{helvet}      % sans for the text
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\input{../output/tables/numbers.tex}
+
+% ---- WU colours (the names are kept, so the frames below work unchanged) -
+\definecolor{wublue}{HTML}{0096D3}
+\definecolor{wunavy}{HTML}{002350}
+\definecolor{wulight}{HTML}{E5F5FA}
+\definecolor{surface}{HTML}{FFFFFF}
+\definecolor{ink}{HTML}{222222}
+\definecolor{ink2}{HTML}{5F5F5F}
+\definecolor{grid}{HTML}{D9D9D9}
+\colorlet{accent}{wublue}
+\colorlet{accentlight}{wulight}
+\colorlet{dark}{wunavy}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=surface}
+\setbeamercolor{normal text}{fg=ink, bg=surface}
+\setbeamercolor{structure}{fg=wublue}
+\setbeamercolor{alerted text}{fg=wublue}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamercolor{example text}{fg=wublue}
+\setbeamercolor{block title}{fg=wunavy, bg=wulight}
+\setbeamercolor{block body}{fg=ink, bg=wulight}
+\setbeamerfont{block title}{family=\rmfamily, series=\bfseries, size=\normalsize}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize items}{\color{wublue}\small\raise0.15ex\hbox{$\bullet$}}
+\setbeamertemplate{itemize subitem}{\color{wublue}\footnotesize--}
+\setbeamertemplate{enumerate items}{\color{wublue}\bfseries\insertenumlabel.}
+\setbeamerfont{footnote}{size=\tiny}
+\setbeamersize{text margin left=0.6cm, text margin right=0.6cm}
+
+% frame title: serif, black, WU logo on the right, blue rule underneath; optional grey subtitle (the takeaway)
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip0.2cm
+  \hbox to \paperwidth{%
+    \hspace*{0.6cm}%
+    \begin{minipage}[c]{0.66\paperwidth}\raggedright
+      {\rmfamily\bfseries\large\color{black}\insertframetitle\par}%
+      \ifx\insertframesubtitle\@empty\else\vskip3pt{\normalfont\sffamily\small\color{ink2}\insertframesubtitle\par}\fi
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.095\paperwidth}\raggedleft
+      \includegraphics[width=\linewidth]{wu_logo.png}
+    \end{minipage}\hspace*{0.6cm}}%
+  \vskip0.12cm
+  \hbox to \paperwidth{\color{wublue}\rule{\paperwidth}{1.3pt}}%
+  \vskip0.05cm
+}
+\makeatother
+
+% footer: page number and short title on the left, accreditations on the right
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{%
+    \hspace*{0.6cm}{\color{ink2}\tiny SLIDE \insertframenumber\hspace{0.9cm}BETTING AGAINST BETA \textperiodcentered{} ASSIGNMENT 3A}%
+    \hfill\includegraphics[height=0.26cm]{wu_accreditation.png}\hspace*{0.6cm}}%
+  \vskip0.2cm
+}
+
+% title page: blue band with the title, logo box on the right, details below
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[wublue] ([xshift=0.5cm, yshift=-0.95cm]current page.north west)
+      rectangle ([xshift=-4.1cm, yshift=-4.6cm]current page.north east);
+    \draw[wublue, line width=0.8pt, fill=white] ([xshift=-4.1cm, yshift=-0.95cm]current page.north east)
+      rectangle ([xshift=-0.5cm, yshift=-4.6cm]current page.north east);
+    \node at ([xshift=-2.3cm, yshift=-2.775cm]current page.north east)
+      {\includegraphics[width=2.8cm]{wu_logo.png}};
+    \node[anchor=north west, text width=8.6cm, align=left] at ([xshift=1.1cm, yshift=-1.5cm]current page.north west)
+      {{\small\bfseries\color{black} Portfolio Management Applications}\\[0.2cm]
+       {\hyphenpenalty=10000\exhyphenpenalty=10000\rmfamily\bfseries\LARGE\color{white}\inserttitle}};
+    \node[anchor=north west, text width=11.5cm, align=left] at ([xshift=1.1cm, yshift=-5.2cm]current page.north west)
+      {{\rmfamily\bfseries\large\color{wunavy}\insertsubtitle}\\[0.6cm]
+       {\small\bfseries\color{wunavy}\insertauthor}\\[0.12cm]
+       {\footnotesize\color{ink2}\insertinstitute}\\[0.35cm]
+       {\scriptsize\itshape\color{ink2}Use of AI tools: AI tools were used for coding and debugging.}};
+    \node[anchor=south west] at ([xshift=0.6cm, yshift=0.45cm]current page.south west)
+      {\scriptsize\bfseries\MakeUppercase{\insertdate}};
+    \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
+      {\includegraphics[height=0.42cm]{wu_accreditation.png}};
+  \end{tikzpicture}
+}
+
+% section divider: blue band across the middle, small logo top right
+\AtBeginSection[]{%
+  {\setbeamertemplate{footline}{}
+   \begin{frame}[plain, noframenumbering]
+     \begin{tikzpicture}[remember picture, overlay]
+       \node[anchor=north east] at ([xshift=-0.6cm, yshift=-0.35cm]current page.north east)
+         {\includegraphics[width=1.7cm]{wu_logo.png}};
+       \fill[wublue] ([xshift=0.5cm, yshift=0.9cm]current page.west)
+         rectangle ([xshift=-0.5cm, yshift=-0.9cm]current page.east);
+       \node[anchor=west] at ([xshift=1.1cm]current page.west)
+         {\rmfamily\bfseries\LARGE\color{white}\insertsectionhead};
+       \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
+         {\includegraphics[height=0.3cm]{wu_accreditation.png}};
+     \end{tikzpicture}
+   \end{frame}}
+}
+
+
+% ---- visual building blocks (icons: slides/icons/*.png, white glyphs from Font Awesome 4.7) ----
+\graphicspath{{../output/figures/}{./}{icons/}}
+% task tag top right, next to the logo
+\newcommand{\ttag}[1]{\begin{tikzpicture}[remember picture, overlay]
+  \node[fill=wublue, text=white, font=\scriptsize\bfseries, inner xsep=7pt, inner ysep=3.5pt, anchor=north east]
+    at ([xshift=-2.35cm, yshift=-0.45cm]current page.north east) {#1};\end{tikzpicture}}
+% icon card: navy icon tile on the left, light body with a bold heading
+\newtcolorbox{icard}[2][]{enhanced, colback=wulight, colframe=wulight, boxrule=0pt, arc=0pt,
+  left=1.12cm, right=5pt, top=3pt, bottom=3pt, fontupper=\footnotesize\color{ink}\raggedright,
+  before skip=0pt, after skip=4pt, valign=center,
+  overlay={\fill[wunavy] (frame.north west) rectangle ([xshift=0.9cm]frame.south west);
+           \node at ([xshift=0.45cm]frame.west) {\includegraphics[width=0.5cm]{#2.png}};}, #1}
+\newcommand{\card}[4][]{\begin{icard}[#1]{#2}{\color{wunavy}\bfseries #3}\par\vskip1pt #4\end{icard}}
+% stat tile: big number and a short label
+\newcommand{\stat}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=#1, colframe=#1, arc=0pt, boxrule=0pt,
+  halign=center, valign=center, left=3pt, right=3pt, top=4pt, bottom=4pt, before skip=0pt, after skip=4pt]
+  {\color{white}\fontsize{19}{21}\selectfont\bfseries #2\par}\vskip2pt{\color{white}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #3\par}\end{tcolorbox}}
+% verdict tile: smaller heading than \stat
+\newcommand{\vtile}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=#1, colframe=#1, arc=0pt, boxrule=0pt,
+  halign=center, valign=center, left=4pt, right=4pt, top=5pt, bottom=5pt, before skip=0pt, after skip=4pt]
+  {\color{white}\large\bfseries #2\par}\vskip3pt{\color{white}\footnotesize\hyphenpenalty=10000 #3\par}\end{tcolorbox}}
+% light stat tile (navy text)
+\newcommand{\lstat}[2]{\begin{tcolorbox}[enhanced, colback=wulight, colframe=wulight, arc=0pt, boxrule=0pt,
+  halign=center, valign=center, left=3pt, right=3pt, top=4pt, bottom=4pt, before skip=0pt, after skip=4pt]
+  {\color{wunavy}\fontsize{19}{21}\selectfont\bfseries #1\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par}\end{tcolorbox}}
+% blue banner for the one-line message of a slide
+\newcommand{\banner}[2][bulb]{\begin{tcolorbox}[enhanced, colback=wublue, colframe=wublue, arc=0pt, boxrule=0pt,
+  left=1.0cm, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=0pt, fontupper=\small\color{white},
+  overlay={\node at ([xshift=0.5cm]frame.west) {\includegraphics[width=0.42cm]{#1.png}};}]#2\end{tcolorbox}}
+% agenda row: number, topic, tag
+\newcommand{\agitem}[3]{\begin{tikzpicture}
+  \node[fill=wunavy, text=white, minimum width=0.8cm, minimum height=0.6cm, font=\small\bfseries] (n) at (0,0) {#1};
+  \node[fill=wulight, anchor=west, text width=8.9cm, minimum height=0.6cm, font=\small, inner xsep=8pt] (t) at ([xshift=2pt]n.east) {#2};
+  \node[fill=wublue, text=white, anchor=west, minimum width=2.4cm, minimum height=0.6cm, font=\scriptsize\bfseries] at ([xshift=2pt]t.east) {#3};
+  \end{tikzpicture}\par\vskip2.5pt}
+% method flow step: icon disc, heading, one line
+\newcommand{\flowstep}[4]{\node[circle, fill=wunavy, minimum size=1.15cm] (#1) at (#2,0) {\includegraphics[width=0.55cm]{#3.png}};
+  \node[below=3pt of #1, text width=2.45cm, align=center, font=\scriptsize] {#4};}
+
+\newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\raggedright\tiny\textcolor{ink2}{#1}\par}}   % source note, directly under the content
+\newcommand{\bignum}[2]{%
+  \begin{minipage}[t]{\linewidth}\centering
+    {\fontsize{24}{26}\selectfont\textbf{\textcolor{accent}{#1}}}\\[2pt]
+    {\footnotesize\textcolor{wunavy}{#2}}
+  \end{minipage}}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\tab}[2][\linewidth]{\resizebox{#1}{!}{\input{../output/tables/#2}}}
+% table with its source note right under it, both the same width
+\newcommand{\tabsrc}[3][\linewidth]{\begin{minipage}[t]{#1}\resizebox{\linewidth}{!}{\input{../output/tables/#2}}\src{#3}\end{minipage}\par}
+
+
+\title{Betting against beta\\ in U.S. industries}
+\subtitle{A simplified Frazzini--Pedersen factor on 49 industry portfolios, \nnFirst{} -- \nnLast}
+\author{Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell}
+\institute{Assignment 3A \textperiodcentered{} WU Vienna, winter term 2026/27}
+\date{18 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+  \vspace{2mm}
+  \centering
+  \agitem{1}{The question: is the security market line too flat, and can an investor profit?}{Setup}
+  \agitem{2}{Three papers: leverage constraints, construction choices, coskewness}{Literature}
+  \agitem{3}{Data and method: 49 industries, betas in real time, the BAB factor}{Data}
+  \agitem{4}{The flat line, BAB against the market, alphas}{Task 2}
+  \agitem{5}{One change at a time: weights, hedge, betas; turnover and break-even costs}{Task 3}
+  \agitem{6}{Coskewness as an explanation}{Task 4}
+  \agitem{7}{Interpretation, our numbers against the papers, investor implication}{Tasks 5--6}
+  \agitem{8}{Limitations, simulated-data check, summary}{All}
+  \agitem{A}{Backup: further tables and charts (A1--A6)}{Appendix}
+\end{frame}
+
+% =====================================================================
+\section{Question and literature}
+% =====================================================================
+
+\begin{frame}{Is the security market line too flat?}
+  \framesubtitle{If low-beta assets earn too much for their risk, a leveraged low-beta portfolio should pay.}
+  \ttag{Setup}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \card{scale}{The CAPM prediction}{Expected excess return rises one for one with beta. The line through the market has the slope of the market premium.}
+      \card{linechart}{The finding}{In the data the line is flatter: low-beta assets earn more, high-beta assets less than the CAPM says.}
+      \card{target}{Our test}{Build the factor in real time on 49 U.S. industries. Does it earn a positive alpha, \textbf{which construction choices drive it}, and is it \textbf{compensation for skewness}?}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \stat{49}{U.S. industries, Ken French library}
+      \stat{\nnObs}{months of BAB returns, \nnFirst{} -- \nnLast}
+      \stat[wublue]{3}{papers: FP (2014), NMV (2022), SWZ (2020)}
+    \end{column}
+  \end{columns}
+  \src{BAB: betting against beta, long low-beta and short high-beta assets, each leg scaled to a beta of one. FP: Frazzini and Pedersen. NMV: Novy-Marx and Velikov. SWZ: Schneider, Wagner and Zechner.}
+\end{frame}
+
+\begin{frame}{FP (2014): leverage constraints flatten the line}
+  \framesubtitle{Constrained investors overpay for high beta. BAB collects the difference.}
+  \ttag{Literature}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \card{bank}{The story}{Investors who cannot lever buy high-beta assets instead. That raises their price and lowers their return; low-beta assets are left cheap.}
+      \card{sliders}{The factor}{Rank weights on the beta ranking, long leg leveraged to beta one, short leg de-levered to beta one: $r_{BAB}=\frac{r_L-r_f}{\beta_L}-\frac{r_H-r_f}{\beta_H}$.}
+      \card{globe}{Evidence}{U.S. stocks 1926--2012, 19 developed countries, Treasuries, credit and futures.}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}
+          \stat{0.78}{Sharpe ratio, U.S. stocks}
+          \stat{0.06}{ex post beta (ex ante 0)}
+        \end{column}
+        \begin{column}{0.49\linewidth}
+          \stat{0.73\%}{CAPM alpha per month}
+          \stat[wublue]{7.4}{its t-statistic: our check value}
+        \end{column}
+      \end{columns}
+      \banner[bulb]{Beta is estimated as $0.6\,\hat\beta_{TS}+0.4$: a shrunk correlation times a volatility ratio.}
+    \end{column}
+  \end{columns}
+  \src{Frazzini and Pedersen (2014), Journal of Financial Economics 111, 1--25; Table 3 for U.S. stocks. Our beta is the monthly version set in the task (60-month correlation, 12-month volatilities).}
+\end{frame}
+
+\begin{frame}{NMV (2022): the factor depends on how it is built}
+  \framesubtitle{Value weights, a market hedge and costs shrink the BAB profit.}
+  \ttag{Literature}
+  \begin{columns}[T]
+    \begin{column}{0.41\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}
+          \stat{0.48}{Sharpe ratio of value-weighted BAB (1.07 for FP's)}
+          \stat{214\%}{turnover per year}
+        \end{column}
+        \begin{column}{0.49\linewidth}
+          \stat{24\,bp}{five-factor alpha per month ($t=1.68$)}
+          \stat[wublue]{58\,bp}{trading costs per month}
+        \end{column}
+      \end{columns}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \card{cubes}{Construction choices}{Equal against value weights, leverage against a market hedge, the beta estimator. Together they change the Sharpe ratio a lot.}
+      \card{money}{Costs}{BAB trades small, illiquid stocks and rebalances monthly. A 5-factor alpha of 24\,bp becomes 17\,bp ($t=1.32$) net.}
+      \card{warning}{Hedge}{Hedging with the market instead of leverage: Sharpe 1.25 with an equal-weighted and 0.81 with a value-weighted market, against 1.07 with leverage.}
+    \end{column}
+  \end{columns}
+  \banner[target]{Our twist: 49 diversified industries are big and liquid. Costs and micro-caps should matter less. (Our own judgement, tested in task 3.)}
+  \src{Novy-Marx and Velikov (2022), Journal of Financial Economics 143, 1--21. Sample Jan 1968 -- Dec 2019, U.S. stocks. Costs and alphas as in our literature summary.}
+\end{frame}
+
+\begin{frame}{SWZ (2020): is the alpha compensation for coskewness?}
+  \framesubtitle{High-beta stocks may carry a skewness premium. Control for it and the alpha shrinks.}
+  \ttag{Literature}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \card{signal}{The idea}{Investors like positive skewness. A stock with high \emph{residual} coskewness pays off in crashes of the market; it needs a lower return.}
+      \card{flask}{Their data}{Option-implied coskewness for U.S. stocks, 1996--2014.}
+      \card{target}{Our approximation}{Historical coskewness over 60 months, for industries. Same rank-weight factor: long low, short high coskewness.}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}
+          \stat{125\,bp}{CAPM alpha of the beta spread}
+          \stat{$-2.86$}{its residual coskewness}
+        \end{column}
+        \begin{column}{0.49\linewidth}
+          \stat[wublue]{33\,bp}{alpha with the coskewness factors ($t=1.04$)}
+          \stat{21\,bp}{FF3 alpha with them}
+        \end{column}
+      \end{columns}
+    \end{column}
+  \end{columns}
+  \src{Schneider, Wagner and Zechner (2020), Journal of Financial and Quantitative Analysis 55, Tables I and III. Their ``BaB'' is a value-weighted decile spread of stocks, not the leveraged FP factor.}
+\end{frame}
+
+% =====================================================================
+\section{Data and method}
+% =====================================================================
+
+\begin{frame}{Data: 100 years, 49 industries, no look-ahead}
+  \framesubtitle{Every portfolio uses only data up to month $t$ and earns the return of month $t+1$.}
+  \ttag{Data}
+  \begin{columns}[T]
+    \begin{column}{0.235\textwidth}\stat{1\,204}{months, Jul 1926 -- Oct 2026}\end{column}
+    \begin{column}{0.235\textwidth}\stat{4.9\%}{of industry-months missing ($-99.99$)}\end{column}
+    \begin{column}{0.235\textwidth}\stat{\nnMin--\nnMax}{industries with a complete 60-month window}\end{column}
+    \begin{column}{0.235\textwidth}\stat[wublue]{\nnFirst}{first BAB month: five years of data needed}\end{column}
+  \end{columns}
+  \vspace{2mm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}\card{database}{Ken French library}{49 industries (VW and EW), Mkt$-$RF, SMB, HML, RF, Mom and the five-factor (2x3) set.}\end{column}
+    \begin{column}{0.32\textwidth}\card{filter}{Missing values}{An industry is out in any month without a full estimation window. Early years have 40--43 industries.}\end{column}
+    \begin{column}{0.32\textwidth}\card{calendar}{Samples}{Alphas: CAPM from 1931, FF3 + Mom to Dec 2024 (\nmonthsFF{} months), FF5 from Jul 1963 (\nmonthsFive{} months).}\end{column}
+  \end{columns}
+  \src{Ken French's data library, versions of Oct 2026; the momentum file is an older vintage that ends Dec 2024. Details of data handling: A6. Own data file pma3a\_data.RData next to main.R.}
+\end{frame}
+
+\begin{frame}{Method: from a beta ranking to one BAB return}
+  \framesubtitle{Both legs are scaled to an ex ante beta of one, so the factor has an ex ante beta of zero.}
+  \ttag{Method}
+  \centering
+  \begin{tikzpicture}[x=1cm]
+    \flowstep{a}{0}{database}{\textbf{Excess returns}\\ industries, market, minus RF}
+    \flowstep{b}{3.05}{tachometer}{\textbf{Betas}\\ OLS 60m; FP: $0.6\,\rho\,\frac{\sigma_i}{\sigma_m}+0.4$}
+    \flowstep{c}{6.1}{sitemap}{\textbf{Rank weights}\\ $z=$ beta rank, $w\propto z-\bar z$}
+    \flowstep{d}{9.15}{scale}{\textbf{Leg betas}\\ $\beta_L=w_L'\beta$, $\beta_H=w_H'\beta$}
+    \flowstep{e}{12.2}{money}{\textbf{Return}\\ of month $t+1$}
+    \foreach \u/\v in {a/b, b/c, c/d, d/e} \draw[-{Latex[length=2.2mm]}, wublue, line width=1.4pt] (\u) -- (\v);
+  \end{tikzpicture}
+
+  \vspace{1mm}
+  \raggedright
+  \begin{columns}[T]
+    \begin{column}{0.235\textwidth}\lstat{BAB}{$r_{t+1}=\frac{r_L-r_f}{\beta_L}-\frac{r_H-r_f}{\beta_H}$}\end{column}
+    \begin{column}{0.235\textwidth}\lstat{turnover}{$w_i=\frac{w_{L,i}}{\beta_L}-\frac{w_{H,i}}{\beta_H}$, $TO_t=\sum|w_{i,t}-w_{i,t-1}|$}\end{column}
+    \begin{column}{0.235\textwidth}\lstat{net}{$r^{net}=r_{BAB}-c\cdot TO$, same $c$ for all}\end{column}
+    \begin{column}{0.235\textwidth}\lstat{leverage}{long \nlevLong{} / short \nlevShort{} dollars on average}\end{column}
+  \end{columns}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}\card{shield}{Real time}{Weights at the end of $t$ earn $t+1$; a check confirms the ex ante beta is zero in every month.}\end{column}
+    \begin{column}{0.32\textwidth}\card{scale}{Benchmarks, check values}{Market and T-bills; FP Table 3, NMV, SWZ Tables I and III.}\end{column}
+    \begin{column}{0.32\textwidth}\card{flask}{Inference}{Newey--West errors with 12 lags throughout.}\end{column}
+  \end{columns}
+  \src{FP eqs.\ (14)--(17), monthly version as set in the task. $w_H=k(z-\bar z)^+$, $w_L=k(z-\bar z)^-$, $k=2/\sum|z-\bar z|$. FP, stocks: 1.40 long, 0.70 short.}
+\end{frame}
+
+\begin{frame}{Two beta estimates, one ranking}
+  \framesubtitle{The shrunk FP beta pulls everything toward one; OLS spreads the industries more.}
+  \ttag{Task 1}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \tabsrc{tab_ind.tex}{Average beta over all months with an estimate. Five lowest and five highest industries by average FP beta. BAB weight: average of $w_i$, long if positive.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\stat{0.74}{correlation of OLS and FP betas (pooled)}\end{column}
+        \begin{column}{0.49\linewidth}\stat[wublue]{0.56--1.51}{range of average OLS betas}\end{column}
+      \end{columns}
+      \card{sliders}{Defensive against cyclical}{Gold, utilities, telecom, tobacco and food are long; chips, steel, construction and software are short.}
+      \card{tachometer}{Why do they differ?}{FP uses a 12-month volatility ratio, which is noisy, and shrinks by 40\%. OLS uses all 60 months.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+
+\begin{frame}{The line is flat: beta rises by 0.6, the return by 0.24}
+  \framesubtitle{Five portfolios sorted on the FP beta: low beta earns more than the CAPM says, high beta less.}
+  \ttag{Task 2}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{sml.pdf}
+      \src{Equally weighted quintiles of industries on the FP beta of month $t$, return in $t+1$, \nnFirst{} -- \nnLast. Dashed: CAPM line through the market, slope \nmktMeanOne\,\% per month.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\stat{\nqLowAlpha\%}{CAPM alpha, low-beta portfolio ($t=\nqLowAlphaT$)}\end{column}
+        \begin{column}{0.49\linewidth}\stat[wublue]{\nqHighAlpha\%}{CAPM alpha, high-beta portfolio ($t=\nqHighAlphaT$)}\end{column}
+      \end{columns}
+      \card{linechart}{A flat line, not a downward one}{The line through the five points has a slope of \nqSlope\,\% per month and unit of beta, against \nmktMeanOne\,\% for the market.}
+      \card{question}{Significant?}{No single quintile alpha passes 1.96. The spread is a pattern, not a proof: BAB uses it.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{BAB against the market: lower return, much lower risk}
+  \framesubtitle{BAB pays \nbabMean\,\% per month with half the volatility. The market has the higher Sharpe ratio.}
+  \ttag{Task 2}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=4.4cm]{wealth.pdf}
+      \src{\$1 invested in \nnFirst; T-bills + BAB: the BAB excess return on top of the T-bill rate. Log scale.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.32\linewidth}\stat{\nbabSR}{BAB Sharpe ratio}\end{column}
+        \begin{column}{0.32\linewidth}\stat[wublue]{\nmktSR}{market Sharpe ratio}\end{column}
+        \begin{column}{0.32\linewidth}\stat{\nbabVol\%}{BAB volatility (market \nmktVol\%)}\end{column}
+      \end{columns}
+      \tabsrc{tab_perf.tex}{Annualised volatility and Sharpe ratio; excess returns over T-bills, \nnFirst{} -- \nnLast. Ex post beta from a CAPM regression; Newey--West $t$ in brackets.}
+    \end{column}
+  \end{columns}
+  \banner[bulb]{\$1 grew to \$\nwealthMkt{} in the market, \$\nwealthBab{} in T-bills + BAB and \$\nwealthRf{} in T-bills.}
+\end{frame}
+
+\begin{frame}{The beta is zero ex post; the alpha does not survive the five factors}
+  \framesubtitle{CAPM alpha \nbabAlpha\,\% ($t=\nbabAlphaT$); FF3 + momentum \nbabAlphaFF\,\%; FF5 \nbabAlphaFive\,\%.}
+  \ttag{Task 2}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \tabsrc{tab_alpha.tex}{Monthly alpha in \%, loading on the market, Newey--West $t$ (12 lags) in brackets. Different samples: CAPM from 1931, FF3 + Mom to Dec 2024, FF5 from Jul 1963. CAPM alpha from Jul 1963: \nbabAlphaSince\,\% ($t=\nbabAlphaSinceT$).}
+      \vspace{1mm}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\lstat{\nlegLongBeta}{realized beta of the long leg (ex ante 1)}\end{column}
+        \begin{column}{0.49\linewidth}\lstat{\nlegShortBeta}{realized beta of the short leg (ex ante 1)}\end{column}
+      \end{columns}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \card{check}{Beta close to zero}{Both legs have a realized beta near one, so the difference is $\nbabBeta$ ($t=\nbabBetaT$). FP: 0.06.}
+      \card{shield}{Why not exactly zero?}{Estimated betas are noisy; we did not separate the sources. A conditional beta on the market volatility ratio is not significant ($t=\ncondT$).}
+      \card{warning}{The alpha is fragile}{Positive but small against the CAPM, gone with FF3 + Mom, and \nbabAlphaFive\,\% in the five-factor model. We have not split it by factor.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The profit comes in 1963--85; since 1986 it is small}
+  \framesubtitle{BAB is roughly neutral in market crashes, and its worst month came when the market jumped.}
+  \ttag{Task 2}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \tabsrc{tab_sub.tex}{BAB in four periods; Sharpe ratios annualised; CAPM alpha with Newey--West $t$.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\stat{\nsubSRb}{BAB Sharpe ratio 1963--85 (market \nsubMktb)}\end{column}
+        \begin{column}{0.49\linewidth}\stat[wublue]{\nsubSRc}{BAB Sharpe ratio 1986--2005 (market \nsubMktc)}\end{column}
+      \end{columns}
+      \card{history}{Fading, as in the literature}{Only 1963--85 has a Sharpe ratio above the market's. In 2006--26 it is \nsubSRd{} against \nsubMktd.}
+      \card{umbrella}{Crashes}{In the \nnWorst{} worst market months BAB averaged \nworstBab\,\% against \nworstMkt\,\% for the market. Its worst month, \nworstMon, was \nworstVal\,\% while the market gained \nworstValMkt\,\%.}
+    \end{column}
+  \end{columns}
+  \src{Sub-periods are our choice, to see whether the average hides a break. The worst-market-months table and the five worst BAB months are in the output file task2\_bab\_vs\_market.csv and main.R.}
+\end{frame}
+
+\begin{frame}{One change at a time: what moves the factor?}
+  \framesubtitle{Equal weights per industry and OLS betas lift it; third portfolios and a market hedge do not.}
+  \ttag{Task 3}
+  \begin{columns}[T]
+    \begin{column}{0.64\textwidth}
+      \tabsrc{tab_var.tex}{Each row changes one choice of the baseline (FP betas, rank weights, VW industries, leverage); last row all four. CAPM and FF5 alphas in \%/month with Newey--West $t$; TO = average monthly turnover (multiples of capital); $c^*$ = break-even cost in bp per unit of turnover.}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \card{cubes}{(a) EW industries}{Sharpe \nsrEw{} against \nsrBase; alpha \nalphaEw\,\%.}
+      \card{filter}{(b) Top / bottom third}{Equal weights: no change (\nsrThird).}
+      \card{exchange}{(c) Market hedge}{Slightly worse (\nsrMkt): the hedge adds noise.}
+      \card{tachometer}{(d) OLS betas}{Sharpe \nsrOls, but ex post beta \nbetaOls.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Which choices matter most?}
+  \framesubtitle{The beta estimator and the weighting. The hedge and the leg rule hardly matter.}
+  \ttag{Task 3}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{variants.pdf}
+      \src{CAPM alpha of the baseline and the variants, with 95\% Newey--West intervals, \nnFirst{} -- \nnLast.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \card{tachometer}{Beta estimator: the largest effect}{OLS betas lift the Sharpe ratio from \nsrBase{} to \nsrOls{} and cut turnover from \ntoBase{} to \ntoOls{} per month. But the OLS version has a positive ex post beta (\nbetaOls, $t=\nolsBetaT$), so its CAPM alpha flatters it.}
+      \card{cubes}{Weighting: second}{Equal weights lift the Sharpe ratio to \nsrEw{}; five-factor alpha \newAlphaFive\,\% ($t=\newAlphaFiveT$).}
+      \card{question}{Not significantly different}{The intervals overlap. We rank by size of the effect, not by a test of the difference.}
+    \end{column}
+  \end{columns}
+  \banner[bulb]{Under the five-factor model no variant has an alpha significant at 5\%; the OLS version gives \nolsAlphaFive\,\% ($t=\nolsAlphaFiveT$).}
+\end{frame}
+
+\begin{frame}{Turnover and break-even cost}
+  \framesubtitle{The baseline trades \ntoBaseYear\,\% of capital a year; at \ncstarBase\,bp its alpha is gone.}
+  \ttag{Task 3}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{costs.pdf}
+      \src{Net CAPM alpha of $r_{BAB}-c\cdot TO$ against the cost $c$ per unit of turnover, the same $c$ for every variant.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\stat{\ncstarBase\,bp}{break-even cost, baseline}\end{column}
+        \begin{column}{0.49\linewidth}\stat[wublue]{\ncstarOls\,bp}{break-even cost, OLS betas}\end{column}
+      \end{columns}
+      \card{money}{At 20\,bp}{Baseline net alpha \nnetBaseTwenty\,\% ($t=\nnetBaseTwentyT$); OLS \nnetOlsTwenty\,\% ($t=\nnetOlsTwentyT$).}
+      \card{search}{Why is alpha / TO only an approximation?}{The exact break-even solves $\alpha(r)=c\,\alpha(TO)$. Dividing by the mean turnover ignores that turnover covaries with the market (loading \ntoBeta). Here the gap is small: \ncstarApprox{} against \ncstarBase\,bp.}
+      \card{eye}{Compare NMV}{OLS turnover is \nolsToYear\,\% a year, close to NMV's 214\%. The FP baseline trades much more.}
+    \end{column}
+  \end{columns}
+  \src{Cost levels are our assumption; the papers' own cost estimate (NMV, 58\,bp per month) is a different measure. Details in A3.}
+\end{frame}
+
+\begin{frame}{Coskewness and beta: no relation in industries}
+  \framesubtitle{Historical 60-month coskewness is unrelated to the beta, and the sign flips from year to year.}
+  \ttag{Task 4}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{coskew_scatter.pdf}
+      \src{One point per industry, average over all months with an estimate (at least 120). Coskewness $=E[\epsilon_i\epsilon_m^2]/\sqrt{E[\epsilon_i^2]E[\epsilon_m^2]}$ on 60-month excess returns.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\stat{\ncsCorrFP}{average cross-sectional corr. with FP beta}\end{column}
+        \begin{column}{0.49\linewidth}\stat[wublue]{\ncsShare\%}{of months with a positive correlation}\end{column}
+      \end{columns}
+      \card{signal}{What we find}{Averaged over months the correlation is \ncsCorrFP{} (OLS beta: \ncsCorrOLS; Spearman: \ncsCorrSpear). Its standard deviation across months is \ncsSd.}
+      \card{warning}{What it means}{Beta does not predict coskewness in our industries. If SWZ are right for stocks, the link is not visible here.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A coskewness factor does not explain the alpha}
+  \framesubtitle{Adding it leaves the BAB alpha unchanged. BAB is not negatively skewed.}
+  \ttag{Task 4}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \tabsrc{tab_cosk.tex}{BAB alpha in \%/month with Newey--West $t$; the factor is long low, short high coskewness (rank weights, no beta scaling). Last column: its loading. Same samples as before.}
+      \vspace{1mm}
+      \tabsrc[0.8\linewidth]{tab_skew.tex}{Monthly returns, \nnFirst{} -- \nnLast.}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{columns}[T]
+        \begin{column}{0.49\linewidth}\stat{\nbabSkew}{skewness of BAB (market \nmktSkew)}\end{column}
+        \begin{column}{0.49\linewidth}\stat[wublue]{\ncsFactSR}{Sharpe ratio of the coskewness factor}\end{column}
+      \end{columns}
+      \card{check}{No role for coskewness}{The factor earns \ncsFactMean\,\% a month ($t=\ncsFactT$). CAPM alpha with it: \ncsAlphaWith\,\% against \nbabAlpha\,\%. SWZ: 125 to 33\,bp.}
+      \card{eye}{Five factors: nothing left to explain}{FF5 alpha \ncsAlphaFiveWith\,\% with the factor against \nbabAlphaFive\,\% without; its loading is \ncsLoadFive{} ($t=\ncsLoadFiveT$). The alpha was already about zero.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Interpretation and verdict}
+% =====================================================================
+
+\begin{frame}{What explains the BAB profit in industries?}
+  \framesubtitle{Leverage constraints fit the flat line; construction explains the size; skewness finds no support.}
+  \ttag{Task 5}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \card{bank}{Leverage constraints (FP): partly}{The line is flat and the CAPM alpha is positive (\nbabAlpha\,\%, $t=\nbabAlphaT$). It is not robust: it vanishes with FF3 + Mom and the five factors.}
+      \card{cubes}{Construction (NMV): yes, a lot}{Sharpe \nsrBase{} to \nsrOls{} with other betas; turnover \ntoBase{} against \ntoOls; break-even cost \ncstarBase{} against \ncstarOls\,bp. The measured alpha depends on choices.}
+      \card{signal}{Skewness (SWZ): no support}{BAB skewness \nbabSkew; corr(beta, coskewness) \ncsCorrFP; alpha unchanged by the coskewness factor.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \card{industry}{Limit of industries (our judgement)}{49 diversified portfolios have a narrow beta range (average FP beta 0.74--1.30). Idiosyncratic and lottery-like effects average out; the stocks behind FP and NMV differ.}
+      \card{history}{Limit of historical skewness}{SWZ use forward-looking, option-implied residual coskewness. Our 60-month estimate is noisy, and diversified industries have little idiosyncratic skewness (our judgement, not tested).}
+      \card{question}{Not tested}{Which five-factor component absorbs the alpha (we did not decompose it), and other markets.}
+    \end{column}
+  \end{columns}
+  \src{Interpretation in the first three cards follows the papers; the last three cards are the group's own judgement.}
+\end{frame}
+
+\begin{frame}{Our numbers against the papers' check values}
+  \framesubtitle{Weaker than FP on stocks, close to NMV's value-weighted BAB.}
+  \ttag{Task 5}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \tabsrc{tab_check.tex}{Papers: FP Table 3 (stocks 1926--2012), NMV (1968--2019), SWZ Tables I, III. Ours: 49 industries.}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \card{scale}{Why different?}{Industries instead of stocks: narrow beta range, big and diversified, no micro-caps. FP's alpha comes largely from the stock cross-section.}
+      \card{calendar}{Sample and betas}{Our sample is 14 years longer than FP's, with fewer assets in the early years; betas are monthly, simplified as set in the task.}
+      \card{tachometer}{Turnover}{Ours \ntoBaseYear\% is far above NMV's 214\%, with only 49 assets and rank weights; the OLS version has \nolsToYear\,\%.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Investor implication: keep the benchmark}
+  \framesubtitle{Our recommendation, not the papers': do not adopt the industry BAB; revisit with a better version.}
+  \ttag{Task 6}
+  \begin{columns}[T]
+    \begin{column}{0.2\textwidth}\vtile[wunavy]{Adopt}{no: five-factor alpha is zero}\end{column}
+    \begin{column}{0.2\textwidth}\vtile[wunavy]{Pilot}{only with a changed version}\end{column}
+    \begin{column}{0.2\textwidth}\stat[wublue]{Keep \checkmark}{the market benchmark}\end{column}
+  \end{columns}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \card{linechart}{One quantitative reason}{Five-factor alpha \nbabAlphaFive\,\% a month ($t=\nbabAlphaFiveT$), Sharpe ratio \nbabSR{} against \nmktSR{} for the market. At 20\,bp the CAPM alpha is \nnetBaseTwenty\,\% ($t=\nnetBaseTwentyT$).}
+      \card{flag}{What would change it}{An OLS-beta, equal-weighted version with a five-factor alpha of $t>2$ net of 20\,bp out of sample. Today it has \nolsAlphaFive\,\% ($t=\nolsAlphaFiveT$).}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \card{money}{What it would be good for}{A low-beta diversifier: beta $\approx0$, volatility \nbabVol\,\%. It has not paid for the market risk it avoids.}
+      \card{warning}{Caveat}{Industries are a narrow test of the idea. The verdict says nothing about single stocks or other markets.}
+    \end{column}
+  \end{columns}
+  \src{The adopt / pilot / keep decision is our own judgement from the results. ``Pilot'' means a small allocation under a pre-set stop rule.}
+\end{frame}
+
+\begin{frame}{Limitations}
+  \framesubtitle{None reverses the verdict; costs would make BAB look worse.}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \card{money}{Costs}{Main results gross, as in the papers. Cost levels are our assumption; no financing or shorting costs for the leverage.}
+      \card{shield}{Estimated betas}{Betas are noisy. Ex post betas of the variants range from $-0.00$ to \nbetaOls; the OLS alpha partly reflects that beta.}
+      \card{search}{Sample choices}{Sub-periods and cost grid are our choice. Industries are fixed to the 49-industry list.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \card{history}{Hindsight in diagnostics}{Alphas and Sharpe ratios use the whole sample; the portfolios themselves use only past data.}
+      \card{signal}{Historical coskewness}{60 months of returns is a noisy estimate of a third moment; fat tails (kurtosis \nbabKurt) make it worse.}
+      \card{database}{Data}{One industry-month (Rubbr, Jul 1943) has no return after a complete window; we assign the T-bill rate. Momentum ends Dec 2024. Aug 1932 contains a 300\% month (Paper).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Simulated data: the code finds what we put in}\label{sl:sim}
+  \framesubtitle{With known betas and alphas, the factor returns what theory predicts.}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \tabsrc{tab_sim.tex}{49 assets, 1\,200 months, true betas 0.4--1.6, market volatility 4.5\% per month. ``Flat SML'': alpha$_i=0.3\%\times(1-\beta_i)$. Theory: expected BAB beta and alpha given the legs chosen from the estimated betas. Beta RMSE: OLS against the true beta, FP against $0.6\beta+0.4$.}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \card{check}{No alpha built in}{BAB alpha \nsimAlphaFP\,\% only in the flat-SML world; $t=\nsimAlphaZeroT$ in the CAPM world.}
+      \card{scale}{Flat SML}{FP: alpha \nsimAlphaFP\,\% against \nsimAlphaFPth\,\% theory; OLS: \nsimAlphaOls\,\% against \nsimAlphaOlsTh\,\%.}
+      \card{tachometer}{Beta compression}{FP betas shrink: ex post BAB beta \nsimBetaFP{} (theory \nsimBetaFPth) with a wide true spread; OLS \nsimOlsBeta.}
+      \card{target}{Coskewness}{Estimated against true coskewness: correlation \nsimCsCorr, level \nsimCsRatio{} of the truth.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Summary}
+  \framesubtitle{Betting against beta in U.S. industries: a flat line, a small alpha, no profit after the five factors.}
+  \card[after skip=7pt]{scale}{The line is flat, the alpha is small}{Low-beta quintile alpha \nqLowAlpha\,\%, high-beta \nqHighAlpha\,\%; BAB CAPM alpha \nbabAlpha\,\% ($t=\nbabAlphaT$), ex post beta \nbabBeta.}
+  \card[after skip=7pt]{cogs}{Construction matters}{OLS betas and equal weights lift the Sharpe ratio from \nsrBase{} to about \nsrOls{}; the baseline trades \ntoBaseYear\,\% a year and breaks even at \ncstarBase\,bp.}
+  \card[after skip=7pt]{signal}{Coskewness does not explain it}{corr(beta, coskewness) \ncsCorrFP; alpha \nbabAlpha\,\% $\to$ \ncsAlphaWith\,\% with the factor; BAB skewness \nbabSkew.}
+  \card[after skip=7pt]{globe}{Weaker than the papers}{Sharpe \nbabSR{} against 0.78 (FP) and 0.48 (NMV); industries are a narrow test.}
+  \card[after skip=7pt]{bank}{For an investor: keep the benchmark}{Five-factor alpha \nbabAlphaFive\,\%. Revisit an OLS, equal-weighted version.}
+\end{frame}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain, noframenumbering]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east] at ([xshift=-0.6cm, yshift=-0.35cm]current page.north east)
+      {\includegraphics[width=1.7cm]{wu_logo.png}};
+    \fill[wublue] ([xshift=0.5cm, yshift=0.9cm]current page.west)
+      rectangle ([xshift=-0.5cm, yshift=-0.9cm]current page.east);
+    \node[anchor=west] at ([xshift=1.1cm]current page.west)
+      {\includegraphics[width=0.9cm]{comments.png}\hspace{0.5cm}{\rmfamily\bfseries\LARGE\color{white}Thank you. Questions?}};
+    \node[anchor=north west] at ([xshift=1.1cm, yshift=-1.3cm]current page.west)
+      {\small\bfseries\color{wunavy}Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell};
+    \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
+      {\includegraphics[height=0.3cm]{wu_accreditation.png}};
+  \end{tikzpicture}
+\end{frame}}
+
+% =====================================================================
+\appendix
+\section{Appendix}
+% =====================================================================
+
+\begin{frame}{A1  Five beta-sorted portfolios and BAB}
+  \tabsrc[0.7\linewidth]{tab_quint.tex}{Equally weighted quintiles on the FP beta of month $t$, returns of month $t+1$, \nnFirst{} -- \nnLast. Mean in \%/month, CAPM alpha in \%/month with Newey--West $t$, Sharpe ratio annualised. The BAB row is the baseline factor.}
+\end{frame}
+
+\begin{frame}{A2  BAB in sub-periods}
+  \tabsrc[0.7\linewidth]{tab_sub.tex}{Sub-periods chosen by us. Mean in \%/month, annualised Sharpe ratios, CAPM alpha in \%/month with Newey--West $t$ (12 lags).}
+\end{frame}
+
+\begin{frame}{A3  Net alpha with transaction costs, same cost for every variant}
+  \tabsrc[0.6\linewidth]{tab_cost.tex}{CAPM alpha in \%/month of $r_{BAB}-c\cdot TO$ for $c=0$, 10, 20 and 50\,bp per unit of turnover (our assumption). Turnover in multiples of capital per month: baseline \ntoBase, OLS \ntoOls. Exact break-even $c^*$: baseline \ncstarBase, equal weights \ncstarEw, third \ncstarThird, hedge \ncstarMkt, OLS \ncstarOls, all four \ncstarAll\,bp.}
+\end{frame}
+
+\begin{frame}{A4  Return distribution: skewness of BAB and the market}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\linewidth]{skew_hist.pdf}
+      \src{Monthly excess returns, \nnFirst{} -- \nnLast. BAB is narrower than the market; kurtosis \nbabKurt{} against \nmktKurt.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\linewidth]{coskew_corr.pdf}
+      \src{Cross-sectional correlation of the FP beta and coskewness, averaged by calendar year. The sign flips from year to year.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A5  Simulation: the beta estimates}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth]{sim_beta.pdf}
+      \src{Average estimate by industry against the true beta, CAPM world. Dashed: 45 degree line; dotted: $0.6\beta+0.4$.}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item OLS is unbiased; its correlation with the true beta is \nsimCorrOLS, FP's \ncorrSim.
+        \item FP follows the line $0.6\beta+0.4$, so it compresses the cross-section.
+        \item That compression is why the simulated BAB has an ex post beta of \nsimBetaFP, not zero.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A6  Data handling}
+  \begin{itemize}\setlength{\itemsep}{4pt}
+    \item Missing codes $-99.99$ and $-999$ are set to missing. 4.9\% of the value-weighted industry-months are missing, most of them in the early years.
+    \item A beta needs a complete 60-month window; BAB returns start in \nnFirst{} with \nnMin{} industries and reach 49 industries later.
+    \item One case where an eligible industry (Rubbr) has no return in the following month (Jul 1943): the position earns the T-bill rate.
+    \item Industry returns include a 300\% month (Paper, Aug 1932). It is part of the library; we keep it.
+    \item Mkt$-$RF differs slightly between the FF3 and the FF5 file (at most 0.07\,pp in a few months). CAPM and FF3 + Mom use the FF3 file; the FF5 model uses its own five factors.
+    \item Momentum ends Dec 2024, so FF3 + Mom has \nmonthsFF{} months; FF5 starts Jul 1963 (\nmonthsFive{} months).
+  \end{itemize}
+\end{frame}
+
+\end{document}

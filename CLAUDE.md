@@ -48,4 +48,7 @@ Definitions:
 
 ## Status (2026-12-14)
 - Done: literature summary (Claude Doc, `PMA_3A_literature_summary.docx/.md` in the Assignment 3 folder); check values from FP Table 3 (BAB Sharpe 0.78, CAPM alpha 0.73%/m), NMV (VW BAB Sharpe 0.48, costs 58 bp/m), SWZ Table I/III (alpha 125 -> 33 bp).
-- Next: data file from the French downloads, main.R, simulation check, deck.
+- Done: `pma3a_data.RData` (built locally by `prep_data.R` from the French files in `data_raw/`; both local only), `main.R` (runs in about 10 s, writes `output/`), `slides/slides.tex` + `slides.pdf` (36 pages: about 24 main slides, backup A1-A6).
+- Results (1931-07 to 2026-10): BAB Sharpe 0.26 vs market 0.47, ex post beta 0.00, CAPM alpha 0.21%/m (t 2.19), FF3+Mom 0.10, FF5 -0.01 (t -0.14); OLS betas Sharpe 0.49; break-even cost 48 bp (OLS 214 bp); coskewness factor does not reduce the alpha. Verdict: keep (our judgement).
+- Notes: Mom file ends Dec 2024; one case (Rubbr, 07/1943) with no next-month return is set to the T-bill rate; Paper has a 300% month in Aug 1932 (kept).
+- Next: group review of the slides, upload `main.R`, `pma3a_data.RData`, `slides/slides.pdf` on Dec 17; rehearse for Dec 18.
