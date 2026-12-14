@@ -6,7 +6,7 @@
 
 \usepackage{appendixnumberbeamer}
 \usepackage[T1]{fontenc}
-\usepackage{charter}                  % serif for titles
+\usepackage{mathpazo}                 % Palatino for titles and numbers
 \usepackage[scaled=0.92]{helvet}      % sans for the text
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{textcomp}
@@ -19,10 +19,11 @@
 \usepackage[most]{tcolorbox}
 \input{../output/tables/numbers.tex}
 
-% ---- WU colours (the names are kept, so the frames below work unchanged) -
+% ---- WU colours (names kept, so the frames work unchanged) ----
 \definecolor{wublue}{HTML}{0096D3}
 \definecolor{wunavy}{HTML}{002350}
 \definecolor{wulight}{HTML}{E5F5FA}
+\definecolor{cardbg}{HTML}{F2F5F8}
 \definecolor{surface}{HTML}{FFFFFF}
 \definecolor{ink}{HTML}{222222}
 \definecolor{ink2}{HTML}{5F5F5F}
@@ -38,80 +39,81 @@
 \setbeamercolor{alerted text}{fg=wublue}
 \setbeamerfont{alerted text}{series=\bfseries}
 \setbeamercolor{example text}{fg=wublue}
-\setbeamercolor{block title}{fg=wunavy, bg=wulight}
-\setbeamercolor{block body}{fg=ink, bg=wulight}
+\setbeamercolor{block title}{fg=wunavy, bg=cardbg}
+\setbeamercolor{block body}{fg=ink, bg=cardbg}
 \setbeamerfont{block title}{family=\rmfamily, series=\bfseries, size=\normalsize}
 \setbeamertemplate{blocks}[default]
-\setbeamertemplate{itemize items}{\color{wublue}\small\raise0.15ex\hbox{$\bullet$}}
+\setbeamertemplate{itemize items}{\color{wublue}\rule[0.25ex]{3.2pt}{3.2pt}}
 \setbeamertemplate{itemize subitem}{\color{wublue}\footnotesize--}
 \setbeamertemplate{enumerate items}{\color{wublue}\bfseries\insertenumlabel.}
 \setbeamerfont{footnote}{size=\tiny}
 \setbeamersize{text margin left=0.6cm, text margin right=0.6cm}
 
-% frame title: serif, black, WU logo on the right, blue rule underneath; optional grey subtitle (the takeaway)
+% frame title: blue bar on the left, navy Palatino title, grey takeaway below, logo on the right, thin grey rule
 \makeatletter
 \setbeamertemplate{frametitle}{%
   \nointerlineskip\vskip0.2cm
   \hbox to \paperwidth{%
     \hspace*{0.6cm}%
     \begin{minipage}[c]{0.66\paperwidth}\raggedright
-      {\rmfamily\bfseries\large\color{black}\insertframetitle\par}%
-      \ifx\insertframesubtitle\@empty\else\vskip3pt{\normalfont\sffamily\small\color{ink2}\insertframesubtitle\par}\fi
+      \hbox{\color{wublue}\vrule width 3.2pt\hspace{8pt}%
+        \vtop{\hsize=0.635\paperwidth\raggedright
+          {\rmfamily\bfseries\large\color{wunavy}\insertframetitle\par}%
+          \ifx\insertframesubtitle\@empty\else\vskip3pt{\normalfont\sffamily\small\color{ink2}\insertframesubtitle\par}\fi}}%
     \end{minipage}\hfill
     \begin{minipage}[c]{0.095\paperwidth}\raggedleft
       \includegraphics[width=\linewidth]{wu_logo.png}
     \end{minipage}\hspace*{0.6cm}}%
   \vskip0.12cm
-  \hbox to \paperwidth{\color{wublue}\rule{\paperwidth}{1.3pt}}%
+  \hbox to \paperwidth{\hspace*{0.6cm}\color{grid}\rule{\dimexpr\paperwidth-1.2cm\relax}{0.6pt}}%
   \vskip0.05cm
 }
 \makeatother
 
-% footer: page number and short title on the left, accreditations on the right
+% footer: accreditation left, short title and page number right
 \setbeamertemplate{footline}{%
   \hbox to \paperwidth{%
-    \hspace*{0.6cm}{\color{ink2}\tiny SLIDE \insertframenumber\hspace{0.9cm}BETTING AGAINST BETA \textperiodcentered{} ASSIGNMENT 3A}%
-    \hfill\includegraphics[height=0.26cm]{wu_accreditation.png}\hspace*{0.6cm}}%
+    \hspace*{0.6cm}\includegraphics[height=0.26cm]{wu_accreditation.png}%
+    \hfill{\color{ink2}\tiny BETTING AGAINST BETA \textperiodcentered{} 3A}\hspace{0.5cm}{\color{wublue}\scriptsize\bfseries\insertframenumber}\hspace*{0.6cm}}%
   \vskip0.2cm
 }
 
-% title page: blue band with the title, logo box on the right, details below
+% title page: navy panel with the title, logo on a white card, details below
 \setbeamertemplate{title page}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \fill[wublue] ([xshift=0.5cm, yshift=-0.95cm]current page.north west)
-      rectangle ([xshift=-4.1cm, yshift=-4.6cm]current page.north east);
-    \draw[wublue, line width=0.8pt, fill=white] ([xshift=-4.1cm, yshift=-0.95cm]current page.north east)
-      rectangle ([xshift=-0.5cm, yshift=-4.6cm]current page.north east);
-    \node at ([xshift=-2.3cm, yshift=-2.775cm]current page.north east)
-      {\includegraphics[width=2.8cm]{wu_logo.png}};
-    \node[anchor=north west, text width=8.6cm, align=left] at ([xshift=1.1cm, yshift=-1.5cm]current page.north west)
-      {{\small\bfseries\color{black} Portfolio Management Applications}\\[0.2cm]
-       {\hyphenpenalty=10000\exhyphenpenalty=10000\rmfamily\bfseries\LARGE\color{white}\inserttitle}};
-    \node[anchor=north west, text width=11.5cm, align=left] at ([xshift=1.1cm, yshift=-5.2cm]current page.north west)
-      {{\rmfamily\bfseries\large\color{wunavy}\insertsubtitle}\\[0.6cm]
+    \fill[wunavy] (current page.north west) rectangle ([yshift=-5.5cm]current page.north east);
+    \fill[wublue] ([yshift=-5.5cm]current page.north west) rectangle ([yshift=-5.62cm]current page.north east);
+    \fill[white, rounded corners=3pt] ([xshift=-4.1cm, yshift=-0.55cm]current page.north east)
+      rectangle ([xshift=-0.6cm, yshift=-2.35cm]current page.north east);
+    \node at ([xshift=-2.35cm, yshift=-1.45cm]current page.north east)
+      {\includegraphics[width=2.6cm]{wu_logo.png}};
+    \node[anchor=north west, text width=10.5cm, align=left] at ([xshift=1.0cm, yshift=-1.0cm]current page.north west)
+      {{\scriptsize\bfseries\color{wublue}\MakeUppercase{Portfolio Management Applications}}\\[0.35cm]
+       {\hyphenpenalty=10000\exhyphenpenalty=10000\rmfamily\bfseries\fontsize{25}{28}\selectfont\color{white}\inserttitle}};
+    \node[anchor=north west, text width=12.5cm, align=left] at ([xshift=1.0cm, yshift=-6.1cm]current page.north west)
+      {{\rmfamily\large\itshape\color{wunavy}\insertsubtitle}\\[0.4cm]
        {\small\bfseries\color{wunavy}\insertauthor}\\[0.12cm]
-       {\footnotesize\color{ink2}\insertinstitute}\\[0.35cm]
+       {\footnotesize\color{ink2}\insertinstitute}\\[0.2cm]
        {\scriptsize\itshape\color{ink2}Use of AI tools: AI tools were used for coding and debugging.}};
-    \node[anchor=south west] at ([xshift=0.6cm, yshift=0.45cm]current page.south west)
-      {\scriptsize\bfseries\MakeUppercase{\insertdate}};
+    \node[anchor=south west] at ([xshift=1.0cm, yshift=0.28cm]current page.south west)
+      {\scriptsize\bfseries\color{wublue}\MakeUppercase{\insertdate}};
     \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
       {\includegraphics[height=0.42cm]{wu_accreditation.png}};
   \end{tikzpicture}
 }
 
-% section divider: blue band across the middle, small logo top right
+% section divider: full navy page, blue bar, white title, logo on a white card
 \AtBeginSection[]{%
   {\setbeamertemplate{footline}{}
    \begin{frame}[plain, noframenumbering]
      \begin{tikzpicture}[remember picture, overlay]
-       \node[anchor=north east] at ([xshift=-0.6cm, yshift=-0.35cm]current page.north east)
-         {\includegraphics[width=1.7cm]{wu_logo.png}};
-       \fill[wublue] ([xshift=0.5cm, yshift=0.9cm]current page.west)
-         rectangle ([xshift=-0.5cm, yshift=-0.9cm]current page.east);
-       \node[anchor=west] at ([xshift=1.1cm]current page.west)
-         {\rmfamily\bfseries\LARGE\color{white}\insertsectionhead};
-       \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
-         {\includegraphics[height=0.3cm]{wu_accreditation.png}};
+       \fill[wunavy] (current page.south west) rectangle (current page.north east);
+       \fill[white, rounded corners=3pt] ([xshift=-2.9cm, yshift=-0.4cm]current page.north east)
+         rectangle ([xshift=-0.6cm, yshift=-1.55cm]current page.north east);
+       \node at ([xshift=-1.75cm, yshift=-0.975cm]current page.north east) {\includegraphics[width=1.55cm]{wu_logo.png}};
+       \fill[wublue] ([xshift=1.0cm, yshift=-0.7cm]current page.west) rectangle ([xshift=1.2cm, yshift=0.7cm]current page.west);
+       \node[anchor=west] at ([xshift=1.6cm]current page.west)
+         {\rmfamily\bfseries\fontsize{26}{28}\selectfont\color{white}\insertsectionhead};
      \end{tikzpicture}
    \end{frame}}
 }
@@ -119,58 +121,58 @@
 
 % ---- visual building blocks (icons: slides/icons/*.png, white glyphs from Font Awesome 4.7) ----
 \graphicspath{{../output/figures/}{./}{icons/}}
-% task tag top right, next to the logo
+% task tag top right, next to the logo: outlined pill
 \newcommand{\ttag}[1]{\begin{tikzpicture}[remember picture, overlay]
-  \node[fill=wublue, text=white, font=\scriptsize\bfseries, inner xsep=7pt, inner ysep=3.5pt, anchor=north east]
+  \node[draw=wublue, line width=0.8pt, rounded corners=6pt, text=wublue, font=\scriptsize\bfseries, inner xsep=7pt, inner ysep=3pt, anchor=north east]
     at ([xshift=-2.35cm, yshift=-0.45cm]current page.north east) {#1};\end{tikzpicture}}
-% icon card: navy icon tile on the left, light body with a bold heading
-\newtcolorbox{icard}[2][]{enhanced, colback=wulight, colframe=wulight, boxrule=0pt, arc=0pt,
-  left=1.12cm, right=5pt, top=3pt, bottom=3pt, fontupper=\footnotesize\color{ink}\raggedright,
+% icon card: grey body with a blue edge, navy icon disc on the left
+\newtcolorbox{icard}[2][]{enhanced, colback=cardbg, colframe=cardbg, boxrule=0pt, arc=2pt,
+  borderline west={2.5pt}{0pt}{wublue},
+  left=1.0cm, right=5pt, top=3pt, bottom=3pt, fontupper=\footnotesize\color{ink}\raggedright,
   before skip=0pt, after skip=4pt, valign=center,
-  overlay={\fill[wunavy] (frame.north west) rectangle ([xshift=0.9cm]frame.south west);
-           \node at ([xshift=0.45cm]frame.west) {\includegraphics[width=0.5cm]{#2.png}};}, #1}
+  overlay={\node[circle, fill=wunavy, minimum size=0.6cm, inner sep=0pt] at ([xshift=0.62cm]frame.west) {\includegraphics[width=0.32cm]{#2.png}};}, #1}
 \newcommand{\card}[4][]{\begin{icard}[#1]{#2}{\color{wunavy}\bfseries #3}\par\vskip1pt #4\end{icard}}
-% stat tile: big number and a short label
-\newcommand{\stat}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=#1, colframe=#1, arc=0pt, boxrule=0pt,
-  halign=center, valign=center, left=3pt, right=3pt, top=4pt, bottom=4pt, before skip=0pt, after skip=4pt]
-  {\color{white}\fontsize{19}{21}\selectfont\bfseries #2\par}\vskip2pt{\color{white}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #3\par}\end{tcolorbox}}
-% verdict tile: smaller heading than \stat
-\newcommand{\vtile}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=#1, colframe=#1, arc=0pt, boxrule=0pt,
+% stat tile: coloured top edge, big Palatino number in the tile colour, short label
+\newcommand{\stat}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=cardbg, colframe=cardbg, arc=2pt, boxrule=0pt,
+  borderline north={2.4pt}{0pt}{#1}, halign=center, valign=center, left=3pt, right=3pt, top=5pt, bottom=4pt, before skip=0pt, after skip=4pt]
+  {\color{#1}\rmfamily\fontsize{20}{22}\selectfont\bfseries #2\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #3\par}\end{tcolorbox}}
+% verdict tile: outlined box, smaller heading
+\newcommand{\vtile}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=white, colframe=#1, arc=2pt, boxrule=1.1pt,
   halign=center, valign=center, left=4pt, right=4pt, top=5pt, bottom=5pt, before skip=0pt, after skip=4pt]
-  {\color{white}\large\bfseries #2\par}\vskip3pt{\color{white}\footnotesize\hyphenpenalty=10000 #3\par}\end{tcolorbox}}
-% light stat tile (navy text)
-\newcommand{\lstat}[2]{\begin{tcolorbox}[enhanced, colback=wulight, colframe=wulight, arc=0pt, boxrule=0pt,
+  {\color{#1}\rmfamily\large\bfseries #2\par}\vskip3pt{\color{ink2}\footnotesize\hyphenpenalty=10000 #3\par}\end{tcolorbox}}
+% light stat tile: white with a thin outline
+\newcommand{\lstat}[2]{\begin{tcolorbox}[enhanced, colback=white, colframe=grid, arc=2pt, boxrule=0.8pt,
   halign=center, valign=center, left=3pt, right=3pt, top=4pt, bottom=4pt, before skip=0pt, after skip=4pt]
-  {\color{wunavy}\fontsize{19}{21}\selectfont\bfseries #1\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par}\end{tcolorbox}}
-% blue banner for the one-line message of a slide
-\newcommand{\banner}[2][bulb]{\begin{tcolorbox}[enhanced, colback=wublue, colframe=wublue, arc=0pt, boxrule=0pt,
-  left=1.0cm, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=0pt, fontupper=\small\color{white},
-  overlay={\node at ([xshift=0.5cm]frame.west) {\includegraphics[width=0.42cm]{#1.png}};}]#2\end{tcolorbox}}
-% agenda row: number, topic, tag
+  {\color{wunavy}\rmfamily\fontsize{19}{21}\selectfont\bfseries #1\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par}\end{tcolorbox}}
+% banner for the one-line message of a slide: light blue, navy edge, blue icon disc
+\newcommand{\banner}[2][bulb]{\begin{tcolorbox}[enhanced, colback=wulight, colframe=wulight, arc=2pt, boxrule=0pt,
+  borderline west={3.5pt}{0pt}{wunavy},
+  left=1.0cm, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=0pt, fontupper=\small\color{wunavy},
+  overlay={\node[circle, fill=wublue, minimum size=0.55cm, inner sep=0pt] at ([xshift=0.6cm]frame.west) {\includegraphics[width=0.3cm]{#1.png}};}]#2\end{tcolorbox}}
+% agenda row: number disc, topic with a rule underneath, tag in blue
 \newcommand{\agitem}[3]{\begin{tikzpicture}
-  \node[fill=wunavy, text=white, minimum width=0.8cm, minimum height=0.6cm, font=\small\bfseries] (n) at (0,0) {#1};
-  \node[fill=wulight, anchor=west, text width=8.9cm, minimum height=0.6cm, font=\small, inner xsep=8pt] (t) at ([xshift=2pt]n.east) {#2};
-  \node[fill=wublue, text=white, anchor=west, minimum width=2.4cm, minimum height=0.6cm, font=\scriptsize\bfseries] at ([xshift=2pt]t.east) {#3};
+  \node[circle, fill=wunavy, text=white, minimum size=0.62cm, inner sep=0pt, font=\small\bfseries] (n) at (0,0) {#1};
+  \node[anchor=west, text width=9.0cm, minimum height=0.6cm, font=\small, inner xsep=8pt, text=ink] (t) at ([xshift=3pt]n.east) {#2};
+  \node[anchor=west, text width=2.2cm, minimum height=0.6cm, font=\scriptsize\bfseries, text=wublue, align=right] (g) at ([xshift=2pt]t.east) {\MakeUppercase{#3}};
+  \draw[grid, line width=0.6pt] (t.south west) -- (g.south east);
   \end{tikzpicture}\par\vskip2.5pt}
-% method flow step: icon disc, heading, one line
-\newcommand{\flowstep}[4]{\node[circle, fill=wunavy, minimum size=1.15cm] (#1) at (#2,0) {\includegraphics[width=0.55cm]{#3.png}};
+% method flow step: rounded navy icon tile, heading, one line
+\newcommand{\flowstep}[4]{\node[rounded corners=5pt, fill=wunavy, minimum size=1.1cm] (#1) at (#2,0) {\includegraphics[width=0.55cm]{#3.png}};
   \node[below=3pt of #1, text width=2.45cm, align=center, font=\scriptsize] {#4};}
 
 \newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
 \newcommand{\src}[1]{\par\smallskip{\raggedright\tiny\textcolor{ink2}{#1}\par}}   % source note, directly under the content
 \newcommand{\bignum}[2]{%
   \begin{minipage}[t]{\linewidth}\centering
-    {\fontsize{24}{26}\selectfont\textbf{\textcolor{accent}{#1}}}\\[2pt]
+    {\fontsize{24}{26}\selectfont\rmfamily\textbf{\textcolor{accent}{#1}}}\\[2pt]
     {\footnotesize\textcolor{wunavy}{#2}}
   \end{minipage}}
 \renewcommand{\arraystretch}{1.15}
 \newcommand{\tab}[2][\linewidth]{\resizebox{#1}{!}{\input{../output/tables/#2}}}
 % table with its source note right under it, both the same width
 \newcommand{\tabsrc}[3][\linewidth]{\begin{minipage}[t]{#1}\resizebox{\linewidth}{!}{\input{../output/tables/#2}}\src{#3}\end{minipage}\par}
-
-
 \title{Betting against beta\\ in U.S. industries}
-\subtitle{A simplified Frazzini--Pedersen factor on 49 industry portfolios, \nnFirst{} -- \nnLast}
+\subtitle{A simplified Frazzini--Pedersen factor on 49 industry portfolios,\\ \nnFirst{}~--~\nnLast}
 \author{Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell}
 \institute{Assignment 3A \textperiodcentered{} WU Vienna, winter term 2026/27}
 \date{18 December 2026}
@@ -641,14 +643,17 @@
 {\setbeamertemplate{footline}{}
 \begin{frame}[plain, noframenumbering]
   \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=north east] at ([xshift=-0.6cm, yshift=-0.35cm]current page.north east)
-      {\includegraphics[width=1.7cm]{wu_logo.png}};
-    \fill[wublue] ([xshift=0.5cm, yshift=0.9cm]current page.west)
-      rectangle ([xshift=-0.5cm, yshift=-0.9cm]current page.east);
-    \node[anchor=west] at ([xshift=1.1cm]current page.west)
-      {\includegraphics[width=0.9cm]{comments.png}\hspace{0.5cm}{\rmfamily\bfseries\LARGE\color{white}Thank you. Questions?}};
-    \node[anchor=north west] at ([xshift=1.1cm, yshift=-1.3cm]current page.west)
-      {\small\bfseries\color{wunavy}Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell};
+    \fill[wunavy] (current page.south west) rectangle (current page.north east);
+    \fill[white, rounded corners=3pt] ([xshift=-2.9cm, yshift=-0.4cm]current page.north east)
+      rectangle ([xshift=-0.6cm, yshift=-1.55cm]current page.north east);
+    \node at ([xshift=-1.75cm, yshift=-0.975cm]current page.north east) {\includegraphics[width=1.55cm]{wu_logo.png}};
+    \fill[wublue] ([xshift=1.0cm, yshift=-0.6cm]current page.west) rectangle ([xshift=1.2cm, yshift=1.1cm]current page.west);
+    \node[anchor=west] at ([xshift=1.6cm, yshift=0.5cm]current page.west)
+      {\rmfamily\bfseries\fontsize{26}{28}\selectfont\color{white}Thank you. Questions?};
+    \node[anchor=west] at ([xshift=1.6cm, yshift=-0.3cm]current page.west)
+      {\small\bfseries\color{white}Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell};
+    \fill[white, rounded corners=2pt] ([xshift=-4.3cm, yshift=0.3cm]current page.south east)
+      rectangle ([xshift=-0.5cm, yshift=0.85cm]current page.south east);
     \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
       {\includegraphics[height=0.3cm]{wu_accreditation.png}};
   \end{tikzpicture}
