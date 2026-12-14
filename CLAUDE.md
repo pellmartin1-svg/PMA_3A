@@ -26,7 +26,7 @@ Definitions:
 6. adopt / pilot / keep, one quantitative reason, one condition that changes it
 
 ## Deliverables
-- `slides/slides.pdf`: Beamer, 16:10, WU layout; colours, logo and structure from the 2C deck, but its own callout design (macros in the preamble of `slides.tex`); about 20 main slides plus backup A1...
+- `slides/slides.pdf`: Beamer, 16:10, WU layout; colours, logo and structure from the 2C deck, same page layout, but mirrored column arrangement and slightly different tile styling (rounded corners, blue icon tiles, navy banners; see the preamble of `slides.tex`); about 20 main slides plus backup A1...
 - `main.R`: runs with `Rscript main.R`; no manual installs, no path edits, no renamed data files
 - data: our own file `pma3a_data.RData` next to `main.R` (built locally from the French files, which are not uploaded)
 - standards: real time, benchmark and check value from the paper, same costs for all strategies, HAC/NW errors, one limitation, sample end as far as the data go, simulated-data check

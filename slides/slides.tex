@@ -6,7 +6,7 @@
 
 \usepackage{appendixnumberbeamer}
 \usepackage[T1]{fontenc}
-\usepackage{mathpazo}                 % Palatino for titles and numbers
+\usepackage{mathpazo}                 % serif for titles
 \usepackage[scaled=0.92]{helvet}      % sans for the text
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{textcomp}
@@ -19,11 +19,10 @@
 \usepackage[most]{tcolorbox}
 \input{../output/tables/numbers.tex}
 
-% ---- WU colours (names kept, so the frames work unchanged) ----
+% ---- WU colours (the names are kept, so the frames below work unchanged) -
 \definecolor{wublue}{HTML}{0096D3}
 \definecolor{wunavy}{HTML}{002350}
 \definecolor{wulight}{HTML}{E5F5FA}
-\definecolor{cardbg}{HTML}{F2F5F8}
 \definecolor{surface}{HTML}{FFFFFF}
 \definecolor{ink}{HTML}{222222}
 \definecolor{ink2}{HTML}{5F5F5F}
@@ -39,81 +38,80 @@
 \setbeamercolor{alerted text}{fg=wublue}
 \setbeamerfont{alerted text}{series=\bfseries}
 \setbeamercolor{example text}{fg=wublue}
-\setbeamercolor{block title}{fg=wunavy, bg=cardbg}
-\setbeamercolor{block body}{fg=ink, bg=cardbg}
+\setbeamercolor{block title}{fg=wunavy, bg=wulight}
+\setbeamercolor{block body}{fg=ink, bg=wulight}
 \setbeamerfont{block title}{family=\rmfamily, series=\bfseries, size=\normalsize}
 \setbeamertemplate{blocks}[default]
-\setbeamertemplate{itemize items}{\color{wublue}\rule[0.25ex]{3.2pt}{3.2pt}}
+\setbeamertemplate{itemize items}{\color{wublue}\small\raise0.15ex\hbox{$\bullet$}}
 \setbeamertemplate{itemize subitem}{\color{wublue}\footnotesize--}
 \setbeamertemplate{enumerate items}{\color{wublue}\bfseries\insertenumlabel.}
 \setbeamerfont{footnote}{size=\tiny}
 \setbeamersize{text margin left=0.6cm, text margin right=0.6cm}
 
-% frame title: blue bar on the left, navy Palatino title, grey takeaway below, logo on the right, thin grey rule
+% frame title: serif, black, WU logo on the right, blue rule underneath; optional grey subtitle (the takeaway)
 \makeatletter
 \setbeamertemplate{frametitle}{%
   \nointerlineskip\vskip0.2cm
   \hbox to \paperwidth{%
     \hspace*{0.6cm}%
     \begin{minipage}[c]{0.66\paperwidth}\raggedright
-      \hbox{\color{wublue}\vrule width 3.2pt\hspace{8pt}%
-        \vtop{\hsize=0.635\paperwidth\raggedright
-          {\rmfamily\bfseries\large\color{wunavy}\insertframetitle\par}%
-          \ifx\insertframesubtitle\@empty\else\vskip3pt{\normalfont\sffamily\small\color{ink2}\insertframesubtitle\par}\fi}}%
+      {\rmfamily\bfseries\large\color{black}\insertframetitle\par}%
+      \ifx\insertframesubtitle\@empty\else\vskip3pt{\normalfont\sffamily\small\color{ink2}\insertframesubtitle\par}\fi
     \end{minipage}\hfill
     \begin{minipage}[c]{0.095\paperwidth}\raggedleft
       \includegraphics[width=\linewidth]{wu_logo.png}
     \end{minipage}\hspace*{0.6cm}}%
   \vskip0.12cm
-  \hbox to \paperwidth{\hspace*{0.6cm}\color{grid}\rule{\dimexpr\paperwidth-1.2cm\relax}{0.6pt}}%
+  \hbox to \paperwidth{\color{wublue}\rule{\paperwidth}{1.3pt}}%
   \vskip0.05cm
 }
 \makeatother
 
-% footer: accreditation left, short title and page number right
+% footer: page number and short title on the left, accreditations on the right
 \setbeamertemplate{footline}{%
   \hbox to \paperwidth{%
-    \hspace*{0.6cm}\includegraphics[height=0.26cm]{wu_accreditation.png}%
-    \hfill{\color{ink2}\tiny BETTING AGAINST BETA \textperiodcentered{} 3A}\hspace{0.5cm}{\color{wublue}\scriptsize\bfseries\insertframenumber}\hspace*{0.6cm}}%
+    \hspace*{0.6cm}{\color{ink2}\tiny SLIDE \insertframenumber\hspace{0.9cm}BETTING AGAINST BETA \textperiodcentered{} ASSIGNMENT 3A}%
+    \hfill\includegraphics[height=0.26cm]{wu_accreditation.png}\hspace*{0.6cm}}%
   \vskip0.2cm
 }
 
-% title page: navy panel with the title, logo on a white card, details below
+% title page: blue band with the title, logo box on the right, details below
 \setbeamertemplate{title page}{%
   \begin{tikzpicture}[remember picture, overlay]
-    \fill[wunavy] (current page.north west) rectangle ([yshift=-5.5cm]current page.north east);
-    \fill[wublue] ([yshift=-5.5cm]current page.north west) rectangle ([yshift=-5.62cm]current page.north east);
-    \fill[white, rounded corners=3pt] ([xshift=-4.1cm, yshift=-0.55cm]current page.north east)
-      rectangle ([xshift=-0.6cm, yshift=-2.35cm]current page.north east);
-    \node at ([xshift=-2.35cm, yshift=-1.45cm]current page.north east)
-      {\includegraphics[width=2.6cm]{wu_logo.png}};
-    \node[anchor=north west, text width=10.5cm, align=left] at ([xshift=1.0cm, yshift=-1.0cm]current page.north west)
-      {{\scriptsize\bfseries\color{wublue}\MakeUppercase{Portfolio Management Applications}}\\[0.35cm]
-       {\hyphenpenalty=10000\exhyphenpenalty=10000\rmfamily\bfseries\fontsize{25}{28}\selectfont\color{white}\inserttitle}};
-    \node[anchor=north west, text width=12.5cm, align=left] at ([xshift=1.0cm, yshift=-6.1cm]current page.north west)
-      {{\rmfamily\large\itshape\color{wunavy}\insertsubtitle}\\[0.4cm]
+    \fill[wublue] ([xshift=0.5cm, yshift=-0.95cm]current page.north west)
+      rectangle ([xshift=-4.1cm, yshift=-4.6cm]current page.north east);
+    \draw[wublue, line width=0.8pt, fill=white] ([xshift=-4.1cm, yshift=-0.95cm]current page.north east)
+      rectangle ([xshift=-0.5cm, yshift=-4.6cm]current page.north east);
+    \node at ([xshift=-2.3cm, yshift=-2.775cm]current page.north east)
+      {\includegraphics[width=2.8cm]{wu_logo.png}};
+    \node[anchor=north west, text width=8.6cm, align=left] at ([xshift=1.1cm, yshift=-1.5cm]current page.north west)
+      {{\small\bfseries\color{black} Portfolio Management Applications}\\[0.2cm]
+       {\hyphenpenalty=10000\exhyphenpenalty=10000\rmfamily\bfseries\LARGE\color{white}\inserttitle}};
+    \node[anchor=north west, text width=11.5cm, align=left] at ([xshift=1.1cm, yshift=-5.2cm]current page.north west)
+      {{\rmfamily\bfseries\large\color{wunavy}\insertsubtitle}\\[0.6cm]
        {\small\bfseries\color{wunavy}\insertauthor}\\[0.12cm]
-       {\footnotesize\color{ink2}\insertinstitute}\\[0.2cm]
+       {\footnotesize\color{ink2}\insertinstitute}\\[0.35cm]
        {\scriptsize\itshape\color{ink2}Use of AI tools: AI tools were used for coding and debugging.}};
-    \node[anchor=south west] at ([xshift=1.0cm, yshift=0.28cm]current page.south west)
-      {\scriptsize\bfseries\color{wublue}\MakeUppercase{\insertdate}};
+    \node[anchor=south west] at ([xshift=0.6cm, yshift=0.45cm]current page.south west)
+      {\scriptsize\bfseries\MakeUppercase{\insertdate}};
     \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
       {\includegraphics[height=0.42cm]{wu_accreditation.png}};
   \end{tikzpicture}
 }
 
-% section divider: full navy page, blue bar, white title, logo on a white card
+% section divider: blue band across the middle, small logo top right
 \AtBeginSection[]{%
   {\setbeamertemplate{footline}{}
    \begin{frame}[plain, noframenumbering]
      \begin{tikzpicture}[remember picture, overlay]
-       \fill[wunavy] (current page.south west) rectangle (current page.north east);
-       \fill[white, rounded corners=3pt] ([xshift=-2.9cm, yshift=-0.4cm]current page.north east)
-         rectangle ([xshift=-0.6cm, yshift=-1.55cm]current page.north east);
-       \node at ([xshift=-1.75cm, yshift=-0.975cm]current page.north east) {\includegraphics[width=1.55cm]{wu_logo.png}};
-       \fill[wublue] ([xshift=1.0cm, yshift=-0.7cm]current page.west) rectangle ([xshift=1.2cm, yshift=0.7cm]current page.west);
-       \node[anchor=west] at ([xshift=1.6cm]current page.west)
-         {\rmfamily\bfseries\fontsize{26}{28}\selectfont\color{white}\insertsectionhead};
+       \node[anchor=north east] at ([xshift=-0.6cm, yshift=-0.35cm]current page.north east)
+         {\includegraphics[width=1.7cm]{wu_logo.png}};
+       \fill[wublue] ([xshift=0.5cm, yshift=0.9cm]current page.west)
+         rectangle ([xshift=-0.5cm, yshift=-0.9cm]current page.east);
+       \node[anchor=west] at ([xshift=1.1cm]current page.west)
+         {\rmfamily\bfseries\LARGE\color{white}\insertsectionhead};
+       \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
+         {\includegraphics[height=0.3cm]{wu_accreditation.png}};
      \end{tikzpicture}
    \end{frame}}
 }
@@ -121,58 +119,58 @@
 
 % ---- visual building blocks (icons: slides/icons/*.png, white glyphs from Font Awesome 4.7) ----
 \graphicspath{{../output/figures/}{./}{icons/}}
-% task tag top right, next to the logo: outlined pill
+% task tag top right, next to the logo
 \newcommand{\ttag}[1]{\begin{tikzpicture}[remember picture, overlay]
-  \node[draw=wublue, line width=0.8pt, rounded corners=6pt, text=wublue, font=\scriptsize\bfseries, inner xsep=7pt, inner ysep=3pt, anchor=north east]
+  \node[fill=wublue, text=white, font=\scriptsize\bfseries, inner xsep=7pt, inner ysep=3.5pt, anchor=north east]
     at ([xshift=-2.35cm, yshift=-0.45cm]current page.north east) {#1};\end{tikzpicture}}
-% icon card: grey body with a blue edge, navy icon disc on the left
-\newtcolorbox{icard}[2][]{enhanced, colback=cardbg, colframe=cardbg, boxrule=0pt, arc=2pt,
-  borderline west={2.5pt}{0pt}{wublue},
-  left=1.0cm, right=5pt, top=3pt, bottom=3pt, fontupper=\footnotesize\color{ink}\raggedright,
+% icon card: navy icon tile on the left, light body with a bold heading
+\newtcolorbox{icard}[2][]{enhanced, colback=wulight, colframe=wulight, boxrule=0pt, arc=3pt,
+  left=1.12cm, right=5pt, top=3pt, bottom=3pt, fontupper=\footnotesize\color{ink}\raggedright,
   before skip=0pt, after skip=4pt, valign=center,
-  overlay={\node[circle, fill=wunavy, minimum size=0.6cm, inner sep=0pt] at ([xshift=0.62cm]frame.west) {\includegraphics[width=0.32cm]{#2.png}};}, #1}
+  overlay={\fill[wublue] (frame.north west) rectangle ([xshift=0.9cm]frame.south west);
+           \node at ([xshift=0.45cm]frame.west) {\includegraphics[width=0.5cm]{#2.png}};}, #1}
 \newcommand{\card}[4][]{\begin{icard}[#1]{#2}{\color{wunavy}\bfseries #3}\par\vskip1pt #4\end{icard}}
-% stat tile: coloured top edge, big Palatino number in the tile colour, short label
-\newcommand{\stat}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=cardbg, colframe=cardbg, arc=2pt, boxrule=0pt,
-  borderline north={2.4pt}{0pt}{#1}, halign=center, valign=center, left=3pt, right=3pt, top=5pt, bottom=4pt, before skip=0pt, after skip=4pt]
-  {\color{#1}\rmfamily\fontsize{20}{22}\selectfont\bfseries #2\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #3\par}\end{tcolorbox}}
-% verdict tile: outlined box, smaller heading
-\newcommand{\vtile}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=white, colframe=#1, arc=2pt, boxrule=1.1pt,
-  halign=center, valign=center, left=4pt, right=4pt, top=5pt, bottom=5pt, before skip=0pt, after skip=4pt]
-  {\color{#1}\rmfamily\large\bfseries #2\par}\vskip3pt{\color{ink2}\footnotesize\hyphenpenalty=10000 #3\par}\end{tcolorbox}}
-% light stat tile: white with a thin outline
-\newcommand{\lstat}[2]{\begin{tcolorbox}[enhanced, colback=white, colframe=grid, arc=2pt, boxrule=0.8pt,
+% stat tile: big number and a short label
+\newcommand{\stat}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=#1, colframe=#1, arc=3pt, boxrule=0pt,
   halign=center, valign=center, left=3pt, right=3pt, top=4pt, bottom=4pt, before skip=0pt, after skip=4pt]
-  {\color{wunavy}\rmfamily\fontsize{19}{21}\selectfont\bfseries #1\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par}\end{tcolorbox}}
-% banner for the one-line message of a slide: light blue, navy edge, blue icon disc
-\newcommand{\banner}[2][bulb]{\begin{tcolorbox}[enhanced, colback=wulight, colframe=wulight, arc=2pt, boxrule=0pt,
-  borderline west={3.5pt}{0pt}{wunavy},
-  left=1.0cm, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=0pt, fontupper=\small\color{wunavy},
-  overlay={\node[circle, fill=wublue, minimum size=0.55cm, inner sep=0pt] at ([xshift=0.6cm]frame.west) {\includegraphics[width=0.3cm]{#1.png}};}]#2\end{tcolorbox}}
-% agenda row: number disc, topic with a rule underneath, tag in blue
+  {\color{white}\fontsize{19}{21}\selectfont\bfseries #2\par}\vskip2pt{\color{white}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #3\par}\end{tcolorbox}}
+% verdict tile: smaller heading than \stat
+\newcommand{\vtile}[3][wunavy]{\begin{tcolorbox}[enhanced, colback=#1, colframe=#1, arc=3pt, boxrule=0pt,
+  halign=center, valign=center, left=4pt, right=4pt, top=5pt, bottom=5pt, before skip=0pt, after skip=4pt]
+  {\color{white}\large\bfseries #2\par}\vskip3pt{\color{white}\footnotesize\hyphenpenalty=10000 #3\par}\end{tcolorbox}}
+% light stat tile (navy text)
+\newcommand{\lstat}[2]{\begin{tcolorbox}[enhanced, colback=wulight, colframe=wulight, arc=3pt, boxrule=0pt,
+  halign=center, valign=center, left=3pt, right=3pt, top=4pt, bottom=4pt, before skip=0pt, after skip=4pt]
+  {\color{wunavy}\fontsize{19}{21}\selectfont\bfseries #1\par}\vskip2pt{\color{ink2}\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par}\end{tcolorbox}}
+% blue banner for the one-line message of a slide
+\newcommand{\banner}[2][bulb]{\begin{tcolorbox}[enhanced, colback=wunavy, colframe=wunavy, arc=3pt, boxrule=0pt,
+  left=1.0cm, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=0pt, fontupper=\small\color{white},
+  overlay={\node at ([xshift=0.5cm]frame.west) {\includegraphics[width=0.42cm]{#1.png}};}]#2\end{tcolorbox}}
+% agenda row: number, topic, tag
 \newcommand{\agitem}[3]{\begin{tikzpicture}
-  \node[circle, fill=wunavy, text=white, minimum size=0.62cm, inner sep=0pt, font=\small\bfseries] (n) at (0,0) {#1};
-  \node[anchor=west, text width=9.0cm, minimum height=0.6cm, font=\small, inner xsep=8pt, text=ink] (t) at ([xshift=3pt]n.east) {#2};
-  \node[anchor=west, text width=2.2cm, minimum height=0.6cm, font=\scriptsize\bfseries, text=wublue, align=right] (g) at ([xshift=2pt]t.east) {\MakeUppercase{#3}};
-  \draw[grid, line width=0.6pt] (t.south west) -- (g.south east);
+  \node[fill=wunavy, text=white, minimum width=0.8cm, minimum height=0.6cm, font=\small\bfseries] (n) at (0,0) {#1};
+  \node[fill=wulight, anchor=west, text width=8.9cm, minimum height=0.6cm, font=\small, inner xsep=8pt] (t) at ([xshift=2pt]n.east) {#2};
+  \node[fill=wublue, text=white, anchor=west, minimum width=2.4cm, minimum height=0.6cm, font=\scriptsize\bfseries] at ([xshift=2pt]t.east) {#3};
   \end{tikzpicture}\par\vskip2.5pt}
-% method flow step: rounded navy icon tile, heading, one line
-\newcommand{\flowstep}[4]{\node[rounded corners=5pt, fill=wunavy, minimum size=1.1cm] (#1) at (#2,0) {\includegraphics[width=0.55cm]{#3.png}};
+% method flow step: icon disc, heading, one line
+\newcommand{\flowstep}[4]{\node[circle, fill=wunavy, minimum size=1.15cm] (#1) at (#2,0) {\includegraphics[width=0.55cm]{#3.png}};
   \node[below=3pt of #1, text width=2.45cm, align=center, font=\scriptsize] {#4};}
 
 \newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
 \newcommand{\src}[1]{\par\smallskip{\raggedright\tiny\textcolor{ink2}{#1}\par}}   % source note, directly under the content
 \newcommand{\bignum}[2]{%
   \begin{minipage}[t]{\linewidth}\centering
-    {\fontsize{24}{26}\selectfont\rmfamily\textbf{\textcolor{accent}{#1}}}\\[2pt]
+    {\fontsize{24}{26}\selectfont\textbf{\textcolor{accent}{#1}}}\\[2pt]
     {\footnotesize\textcolor{wunavy}{#2}}
   \end{minipage}}
 \renewcommand{\arraystretch}{1.15}
 \newcommand{\tab}[2][\linewidth]{\resizebox{#1}{!}{\input{../output/tables/#2}}}
 % table with its source note right under it, both the same width
 \newcommand{\tabsrc}[3][\linewidth]{\begin{minipage}[t]{#1}\resizebox{\linewidth}{!}{\input{../output/tables/#2}}\src{#3}\end{minipage}\par}
+
+
 \title{Betting against beta\\ in U.S. industries}
-\subtitle{A simplified Frazzini--Pedersen factor on 49 industry portfolios,\\ \nnFirst{}~--~\nnLast}
+\subtitle{A simplified Frazzini--Pedersen factor on 49 industry portfolios, \nnFirst{} -- \nnLast}
 \author{Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell}
 \institute{Assignment 3A \textperiodcentered{} WU Vienna, winter term 2026/27}
 \date{18 December 2026}
@@ -223,11 +221,6 @@
   \framesubtitle{Constrained investors overpay for high beta. BAB collects the difference.}
   \ttag{Literature}
   \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
-      \card{bank}{The story}{Investors who cannot lever buy high-beta assets instead. That raises their price and lowers their return; low-beta assets are left cheap.}
-      \card{sliders}{The factor}{Rank weights on the beta ranking, long leg leveraged to beta one, short leg de-levered to beta one: $r_{BAB}=\frac{r_L-r_f}{\beta_L}-\frac{r_H-r_f}{\beta_H}$.}
-      \card{globe}{Evidence}{U.S. stocks 1926--2012, 19 developed countries, Treasuries, credit and futures.}
-    \end{column}
     \begin{column}{0.41\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}
@@ -240,6 +233,11 @@
         \end{column}
       \end{columns}
       \banner[bulb]{Beta is estimated as $0.6\,\hat\beta_{TS}+0.4$: a shrunk correlation times a volatility ratio.}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \card{bank}{The story}{Investors who cannot lever buy high-beta assets instead. That raises their price and lowers their return; low-beta assets are left cheap.}
+      \card{sliders}{The factor}{Rank weights on the beta ranking, long leg leveraged to beta one, short leg de-levered to beta one: $r_{BAB}=\frac{r_L-r_f}{\beta_L}-\frac{r_H-r_f}{\beta_H}$.}
+      \card{globe}{Evidence}{U.S. stocks 1926--2012, 19 developed countries, Treasuries, credit and futures.}
     \end{column}
   \end{columns}
   \src{Frazzini and Pedersen (2014), Journal of Financial Economics 111, 1--25; Table 3 for U.S. stocks. Our beta is the monthly version set in the task (60-month correlation, 12-month volatilities).}
@@ -275,11 +273,6 @@
   \framesubtitle{High-beta stocks may carry a skewness premium. Control for it and the alpha shrinks.}
   \ttag{Literature}
   \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
-      \card{signal}{The idea}{Investors like positive skewness. A stock with high \emph{residual} coskewness pays off in crashes of the market; it needs a lower return.}
-      \card{flask}{Their data}{Option-implied coskewness for U.S. stocks, 1996--2014.}
-      \card{target}{Our approximation}{Historical coskewness over 60 months, for industries. Same rank-weight factor: long low, short high coskewness.}
-    \end{column}
     \begin{column}{0.41\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}
@@ -291,6 +284,11 @@
           \stat{21\,bp}{FF3 alpha with them}
         \end{column}
       \end{columns}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \card{signal}{The idea}{Investors like positive skewness. A stock with high \emph{residual} coskewness pays off in crashes of the market; it needs a lower return.}
+      \card{flask}{Their data}{Option-implied coskewness for U.S. stocks, 1996--2014.}
+      \card{target}{Our approximation}{Historical coskewness over 60 months, for industries. Same rank-weight factor: long low, short high coskewness.}
     \end{column}
   \end{columns}
   \src{Schneider, Wagner and Zechner (2020), Journal of Finance 75, 2673--2718; Tables I and III. Their ``BaB'' is a value-weighted decile spread of stocks, not the leveraged FP factor.}
@@ -352,9 +350,6 @@
   \framesubtitle{The shrunk FP beta pulls everything toward one; OLS spreads the industries more.}
   \ttag{Task 1}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \tabsrc{tab_ind.tex}{Average beta over all months with an estimate. Five lowest and five highest industries by average FP beta. BAB weight: average of $w_i$, long if positive.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}\stat{0.74}{correlation of OLS and FP betas (pooled)}\end{column}
@@ -362,6 +357,9 @@
       \end{columns}
       \card{sliders}{Defensive against cyclical}{Gold, utilities, telecom, tobacco and food are long; chips, steel, construction and software are short.}
       \card{tachometer}{Why do they differ?}{FP uses a 12-month volatility ratio, which is noisy, and shrinks by 40\%. OLS uses all 60 months.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \tabsrc{tab_ind.tex}{Average beta over all months with an estimate. Five lowest and five highest industries by average FP beta. BAB weight: average of $w_i$, long if positive.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -374,10 +372,6 @@
   \framesubtitle{Five portfolios sorted on the FP beta: low beta earns more than the CAPM says, high beta less.}
   \ttag{Task 2}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \centering\includegraphics[height=5.3cm]{sml.pdf}
-      \src{Equally weighted quintiles of industries on the FP beta of month $t$, return in $t+1$, \nnFirst{} -- \nnLast. Dashed: CAPM line through the market, slope \nmktMeanOne\,\% per month.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}\stat{\nqLowAlpha\%}{CAPM alpha, low-beta portfolio ($t=\nqLowAlphaT$)}\end{column}
@@ -386,6 +380,10 @@
       \card{linechart}{A flat line, not a downward one}{The line through the five points has a slope of \nqSlope\,\% per month and unit of beta, against \nmktMeanOne\,\% for the market.}
       \card{question}{Significant?}{No single quintile alpha passes 1.96. The spread is a pattern, not a proof: BAB uses it.}
     \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{sml.pdf}
+      \src{Equally weighted quintiles of industries on the FP beta of month $t$, return in $t+1$, \nnFirst{} -- \nnLast. Dashed: CAPM line through the market, slope \nmktMeanOne\,\% per month.}
+    \end{column}
   \end{columns}
 \end{frame}
 
@@ -393,10 +391,6 @@
   \framesubtitle{BAB pays \nbabMean\,\% per month with half the volatility. The market has the higher Sharpe ratio.}
   \ttag{Task 2}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \centering\includegraphics[height=4.4cm]{wealth.pdf}
-      \src{\$1 invested in \nnFirst; T-bills + BAB: the BAB excess return on top of the T-bill rate. Log scale.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \begin{columns}[T]
         \begin{column}{0.32\linewidth}\stat{\nbabSR}{BAB Sharpe ratio}\end{column}
@@ -404,6 +398,10 @@
         \begin{column}{0.32\linewidth}\stat{\nbabVol\%}{BAB volatility (market \nmktVol\%)}\end{column}
       \end{columns}
       \tabsrc{tab_perf.tex}{Annualised volatility and Sharpe ratio; excess returns over T-bills, \nnFirst{} -- \nnLast. Ex post beta from a CAPM regression; Newey--West $t$ in brackets.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=4.4cm]{wealth.pdf}
+      \src{\$1 invested in \nnFirst; T-bills + BAB: the BAB excess return on top of the T-bill rate. Log scale.}
     \end{column}
   \end{columns}
   \banner[bulb]{\$1 grew to \$\nwealthMkt{} in the market, \$\nwealthBab{} in T-bills + BAB and \$\nwealthRf{} in T-bills.}
@@ -413,6 +411,11 @@
   \framesubtitle{CAPM alpha \nbabAlpha\,\% ($t=\nbabAlphaT$); FF3 + momentum \nbabAlphaFF\,\%; FF5 \nbabAlphaFive\,\%.}
   \ttag{Task 2}
   \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \card{check}{Beta close to zero}{Both legs have a realized beta near one, so the difference is $\nbabBeta$ ($t=\nbabBetaT$). FP: 0.06.}
+      \card{shield}{Why not exactly zero?}{Estimated betas are noisy; we did not separate the sources. A conditional beta on the market volatility ratio is not significant ($t=\ncondT$).}
+      \card{warning}{The alpha is fragile}{Positive but small against the CAPM, gone with FF3 + Mom, and \nbabAlphaFive\,\% in the five-factor model. We have not split it by factor.}
+    \end{column}
     \begin{column}{0.5\textwidth}
       \tabsrc{tab_alpha.tex}{Monthly alpha in \%, loading on the market, Newey--West $t$ (12 lags) in brackets. Different samples: CAPM from 1931, FF3 + Mom to Dec 2024, FF5 from Jul 1963. CAPM alpha from Jul 1963: \nbabAlphaSince\,\% ($t=\nbabAlphaSinceT$).}
       \vspace{1mm}
@@ -421,11 +424,6 @@
         \begin{column}{0.49\linewidth}\lstat{\nlegShortBeta}{realized beta of the short leg (ex ante 1)}\end{column}
       \end{columns}
     \end{column}
-    \begin{column}{0.47\textwidth}
-      \card{check}{Beta close to zero}{Both legs have a realized beta near one, so the difference is $\nbabBeta$ ($t=\nbabBetaT$). FP: 0.06.}
-      \card{shield}{Why not exactly zero?}{Estimated betas are noisy; we did not separate the sources. A conditional beta on the market volatility ratio is not significant ($t=\ncondT$).}
-      \card{warning}{The alpha is fragile}{Positive but small against the CAPM, gone with FF3 + Mom, and \nbabAlphaFive\,\% in the five-factor model. We have not split it by factor.}
-    \end{column}
   \end{columns}
 \end{frame}
 
@@ -433,9 +431,6 @@
   \framesubtitle{BAB is roughly neutral in market crashes, and its worst month came when the market jumped.}
   \ttag{Task 2}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \tabsrc{tab_sub.tex}{BAB in four periods; Sharpe ratios annualised; CAPM alpha with Newey--West $t$.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}\stat{\nsubSRb}{BAB Sharpe ratio 1963--85 (market \nsubMktb)}\end{column}
@@ -443,6 +438,9 @@
       \end{columns}
       \card{history}{Fading, as in the literature}{Only 1963--85 has a Sharpe ratio above the market's. In 2006--26 it is \nsubSRd{} against \nsubMktd.}
       \card{umbrella}{Crashes}{In the \nnWorst{} worst market months BAB averaged \nworstBab\,\% against \nworstMkt\,\% for the market. Its worst month, \nworstMon, was \nworstVal\,\% while the market gained \nworstValMkt\,\%.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \tabsrc{tab_sub.tex}{BAB in four periods; Sharpe ratios annualised; CAPM alpha with Newey--West $t$.}
     \end{column}
   \end{columns}
   \src{Sub-periods are our choice, to see whether the average hides a break. The worst-market-months table and the five worst BAB months are in the output file task2\_bab\_vs\_market.csv and main.R.}
@@ -452,14 +450,14 @@
   \framesubtitle{Equal weights per industry and OLS betas lift it; third portfolios and a market hedge do not.}
   \ttag{Task 3}
   \begin{columns}[T]
-    \begin{column}{0.64\textwidth}
-      \tabsrc{tab_var.tex}{Each row changes one choice of the baseline (FP betas, rank weights, VW industries, leverage); last row all four. CAPM and FF5 alphas in \%/month with Newey--West $t$; TO = average monthly turnover (multiples of capital); $c^*$ = break-even cost in bp per unit of turnover.}
-    \end{column}
     \begin{column}{0.33\textwidth}
       \card{cubes}{(a) EW industries}{Sharpe \nsrEw{} against \nsrBase; alpha \nalphaEw\,\%.}
       \card{filter}{(b) Top / bottom third}{Equal weights: no change (\nsrThird).}
       \card{exchange}{(c) Market hedge}{Slightly worse (\nsrMkt): the hedge adds noise.}
       \card{tachometer}{(d) OLS betas}{Sharpe \nsrOls, but ex post beta \nbetaOls.}
+    \end{column}
+    \begin{column}{0.64\textwidth}
+      \tabsrc{tab_var.tex}{Each row changes one choice of the baseline (FP betas, rank weights, VW industries, leverage); last row all four. CAPM and FF5 alphas in \%/month with Newey--West $t$; TO = average monthly turnover (multiples of capital); $c^*$ = break-even cost in bp per unit of turnover.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -468,14 +466,14 @@
   \framesubtitle{The beta estimator and the weighting. The hedge and the leg rule hardly matter.}
   \ttag{Task 3}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \centering\includegraphics[height=5.3cm]{variants.pdf}
-      \src{CAPM alpha of the baseline and the variants, with 95\% Newey--West intervals, \nnFirst{} -- \nnLast.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \card{tachometer}{Beta estimator: the largest effect}{OLS betas lift the Sharpe ratio from \nsrBase{} to \nsrOls{} and cut turnover from \ntoBase{} to \ntoOls{} per month. But the OLS version has a positive ex post beta (\nbetaOls, $t=\nolsBetaT$), so its CAPM alpha flatters it.}
       \card{cubes}{Weighting: second}{Equal weights lift the Sharpe ratio to \nsrEw{}; five-factor alpha \newAlphaFive\,\% ($t=\newAlphaFiveT$).}
       \card{question}{Not significantly different}{The intervals overlap. We rank by size of the effect, not by a test of the difference.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{variants.pdf}
+      \src{CAPM alpha of the baseline and the variants, with 95\% Newey--West intervals, \nnFirst{} -- \nnLast.}
     \end{column}
   \end{columns}
   \banner[bulb]{Under the five-factor model no variant has an alpha significant at 5\%; the OLS version gives \nolsAlphaFive\,\% ($t=\nolsAlphaFiveT$).}
@@ -485,10 +483,6 @@
   \framesubtitle{The baseline trades \ntoBaseYear\,\% of capital a year; at \ncstarBase\,bp its alpha is gone.}
   \ttag{Task 3}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \centering\includegraphics[height=5.3cm]{costs.pdf}
-      \src{Net CAPM alpha of $r_{BAB}-c\cdot TO$ against the cost $c$ per unit of turnover, the same $c$ for every variant.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}\stat{\ncstarBase\,bp}{break-even cost, baseline}\end{column}
@@ -498,6 +492,10 @@
       \card{search}{Why is alpha / TO only an approximation?}{The exact break-even solves $\alpha(r)=c\,\alpha(TO)$. Dividing by the mean turnover ignores that turnover covaries with the market (loading \ntoBeta). Here the gap is small: \ncstarApprox{} against \ncstarBase\,bp.}
       \card{eye}{Compare NMV}{OLS turnover is \nolsToYear\,\% a year, close to NMV's 214\%. The FP baseline trades much more.}
     \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{costs.pdf}
+      \src{Net CAPM alpha of $r_{BAB}-c\cdot TO$ against the cost $c$ per unit of turnover, the same $c$ for every variant.}
+    \end{column}
   \end{columns}
   \src{Cost levels are our assumption; the papers' own cost estimate (NMV, 58\,bp per month) is a different measure. Details in A3.}
 \end{frame}
@@ -506,10 +504,6 @@
   \framesubtitle{Historical 60-month coskewness is unrelated to the beta, and the sign flips from year to year.}
   \ttag{Task 4}
   \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
-      \centering\includegraphics[height=5.3cm]{coskew_scatter.pdf}
-      \src{One point per industry, average over all months with an estimate (at least 120). Coskewness $=E[\epsilon_i\epsilon_m^2]/\sqrt{E[\epsilon_i^2]E[\epsilon_m^2]}$ on 60-month excess returns.}
-    \end{column}
     \begin{column}{0.47\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}\stat{\ncsCorrFP}{average cross-sectional corr. with FP beta}\end{column}
@@ -518,6 +512,10 @@
       \card{signal}{What we find}{Averaged over months the correlation is \ncsCorrFP{} (OLS beta: \ncsCorrOLS; Spearman: \ncsCorrSpear). Its standard deviation across months is \ncsSd.}
       \card{warning}{What it means}{Beta does not predict coskewness in our industries. If SWZ are right for stocks, the link is not visible here.}
     \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\includegraphics[height=5.3cm]{coskew_scatter.pdf}
+      \src{One point per industry, average over all months with an estimate (at least 120). Coskewness $=E[\epsilon_i\epsilon_m^2]/\sqrt{E[\epsilon_i^2]E[\epsilon_m^2]}$ on 60-month excess returns.}
+    \end{column}
   \end{columns}
 \end{frame}
 
@@ -525,11 +523,6 @@
   \framesubtitle{Adding it leaves the BAB alpha unchanged. BAB is not negatively skewed.}
   \ttag{Task 4}
   \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
-      \tabsrc{tab_cosk.tex}{BAB alpha in \%/month with Newey--West $t$; the factor is long low, short high coskewness (rank weights, no beta scaling). Last column: its loading. Same samples as before.}
-      \vspace{1mm}
-      \tabsrc[0.8\linewidth]{tab_skew.tex}{Monthly returns, \nnFirst{} -- \nnLast.}
-    \end{column}
     \begin{column}{0.42\textwidth}
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}\stat{\nbabSkew}{skewness of BAB (market \nmktSkew)}\end{column}
@@ -537,6 +530,11 @@
       \end{columns}
       \card{check}{No role for coskewness}{The factor earns \ncsFactMean\,\% a month ($t=\ncsFactT$). CAPM alpha with it: \ncsAlphaWith\,\% against \nbabAlpha\,\%. SWZ: 125 to 33\,bp.}
       \card{eye}{Five factors: nothing left to explain}{FF5 alpha \ncsAlphaFiveWith\,\% with the factor against \nbabAlphaFive\,\% without; its loading is \ncsLoadFive{} ($t=\ncsLoadFiveT$). The alpha was already about zero.}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \tabsrc{tab_cosk.tex}{BAB alpha in \%/month with Newey--West $t$; the factor is long low, short high coskewness (rank weights, no beta scaling). Last column: its loading. Same samples as before.}
+      \vspace{1mm}
+      \tabsrc[0.8\linewidth]{tab_skew.tex}{Monthly returns, \nnFirst{} -- \nnLast.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -567,13 +565,13 @@
   \framesubtitle{Weaker than FP on stocks, close to NMV's value-weighted BAB.}
   \ttag{Task 5}
   \begin{columns}[T]
-    \begin{column}{0.62\textwidth}
-      \tabsrc{tab_check.tex}{Papers: FP Table 3 (stocks 1926--2012), NMV (1968--2019), SWZ Tables I, III. Ours: 49 industries.}
-    \end{column}
     \begin{column}{0.35\textwidth}
       \card{scale}{Why different?}{Industries instead of stocks: narrow beta range, big and diversified, no micro-caps. FP's alpha comes largely from the stock cross-section.}
       \card{calendar}{Sample and betas}{Our sample is 14 years longer than FP's, with fewer assets in the early years; betas are monthly, simplified as set in the task.}
       \card{tachometer}{Turnover}{Ours \ntoBaseYear\% is far above NMV's 214\%, with only 49 assets and rank weights; the OLS version has \nolsToYear\,\%.}
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \tabsrc{tab_check.tex}{Papers: FP Table 3 (stocks 1926--2012), NMV (1968--2019), SWZ Tables I, III. Ours: 49 industries.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -619,14 +617,14 @@
 \begin{frame}{Simulated data: the code finds what we put in}\label{sl:sim}
   \framesubtitle{With known betas and alphas, the factor returns what theory predicts.}
   \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-      \tabsrc{tab_sim.tex}{49 assets, 1\,200 months, true betas 0.4--1.6, market volatility 4.5\% per month. ``Flat SML'': alpha$_i=0.3\%\times(1-\beta_i)$. Theory: expected BAB beta and alpha given the legs chosen from the estimated betas. Beta RMSE: OLS against the true beta, FP against $0.6\beta+0.4$.}
-    \end{column}
     \begin{column}{0.41\textwidth}
       \card{check}{No alpha built in}{BAB alpha \nsimAlphaFP\,\% only in the flat-SML world; $t=\nsimAlphaZeroT$ in the CAPM world.}
       \card{scale}{Flat SML}{FP: alpha \nsimAlphaFP\,\% against \nsimAlphaFPth\,\% theory; OLS: \nsimAlphaOls\,\% against \nsimAlphaOlsTh\,\%.}
       \card{tachometer}{Beta compression}{FP betas shrink: ex post BAB beta \nsimBetaFP{} (theory \nsimBetaFPth) with a wide true spread; OLS \nsimOlsBeta.}
       \card{target}{Coskewness}{Estimated against true coskewness: correlation \nsimCsCorr, level \nsimCsRatio{} of the truth.}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \tabsrc{tab_sim.tex}{49 assets, 1\,200 months, true betas 0.4--1.6, market volatility 4.5\% per month. ``Flat SML'': alpha$_i=0.3\%\times(1-\beta_i)$. Theory: expected BAB beta and alpha given the legs chosen from the estimated betas. Beta RMSE: OLS against the true beta, FP against $0.6\beta+0.4$.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -643,17 +641,14 @@
 {\setbeamertemplate{footline}{}
 \begin{frame}[plain, noframenumbering]
   \begin{tikzpicture}[remember picture, overlay]
-    \fill[wunavy] (current page.south west) rectangle (current page.north east);
-    \fill[white, rounded corners=3pt] ([xshift=-2.9cm, yshift=-0.4cm]current page.north east)
-      rectangle ([xshift=-0.6cm, yshift=-1.55cm]current page.north east);
-    \node at ([xshift=-1.75cm, yshift=-0.975cm]current page.north east) {\includegraphics[width=1.55cm]{wu_logo.png}};
-    \fill[wublue] ([xshift=1.0cm, yshift=-0.6cm]current page.west) rectangle ([xshift=1.2cm, yshift=1.1cm]current page.west);
-    \node[anchor=west] at ([xshift=1.6cm, yshift=0.5cm]current page.west)
-      {\rmfamily\bfseries\fontsize{26}{28}\selectfont\color{white}Thank you. Questions?};
-    \node[anchor=west] at ([xshift=1.6cm, yshift=-0.3cm]current page.west)
-      {\small\bfseries\color{white}Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell};
-    \fill[white, rounded corners=2pt] ([xshift=-4.3cm, yshift=0.3cm]current page.south east)
-      rectangle ([xshift=-0.5cm, yshift=0.85cm]current page.south east);
+    \node[anchor=north east] at ([xshift=-0.6cm, yshift=-0.35cm]current page.north east)
+      {\includegraphics[width=1.7cm]{wu_logo.png}};
+    \fill[wublue] ([xshift=0.5cm, yshift=0.9cm]current page.west)
+      rectangle ([xshift=-0.5cm, yshift=-0.9cm]current page.east);
+    \node[anchor=west] at ([xshift=1.1cm]current page.west)
+      {\rmfamily\bfseries\LARGE\color{white}Thank you. Questions?};
+    \node[anchor=north west] at ([xshift=1.1cm, yshift=-1.3cm]current page.west)
+      {\small\bfseries\color{wunavy}Ivan Ellecosta \textperiodcentered{} Manal El Hariri \textperiodcentered{} Martin Pell};
     \node[anchor=south east] at ([xshift=-0.6cm, yshift=0.4cm]current page.south east)
       {\includegraphics[height=0.3cm]{wu_accreditation.png}};
   \end{tikzpicture}
