@@ -251,7 +251,7 @@
       \begin{columns}[T]
         \begin{column}{0.49\linewidth}
           \stat{0.48}{Sharpe ratio of value-weighted BAB (1.07 for FP's)}
-          \stat{214\%}{turnover per year}
+          \stat{214\%}{turnover per year (average of buys and sells)}
         \end{column}
         \begin{column}{0.49\linewidth}
           \stat{24\,bp}{5-factor alpha, value-weighted BAB ($t=1.68$)}
@@ -490,14 +490,14 @@
       \end{columns}
       \card{money}{At 20\,bp}{Baseline net alpha \nnetBaseTwenty\,\% ($t=\nnetBaseTwentyT$); OLS \nnetOlsTwenty\,\% ($t=\nnetOlsTwentyT$).}
       \card{search}{Why is alpha / TO only an approximation?}{The exact break-even solves $\alpha(r)=c\,\alpha(TO)$. Dividing by the mean turnover ignores that turnover covaries with the market (loading \ntoBeta). Here the gap is small: \ncstarApprox{} against \ncstarBase\,bp.}
-      \card{eye}{Compare NMV}{OLS turnover is \nolsToYear\,\% a year, close to NMV's 214\%. The FP baseline trades much more.}
+      \card{eye}{Compare NMV}{We add buys and sells (\ntoBaseYear\,\%, OLS \nolsToYear\,\%); NMV's 214\% averages them. Not directly comparable.}
     \end{column}
     \begin{column}{0.5\textwidth}
       \centering\includegraphics[height=5.3cm]{costs.pdf}
       \src{Net CAPM alpha of $r_{BAB}-c\cdot TO$ against the cost $c$ per unit of turnover, the same $c$ for every variant.}
     \end{column}
   \end{columns}
-  \src{Cost levels are our assumption; the papers' own cost estimate (NMV, 58\,bp per month) is a different measure. Details in A3.}
+  \src{Cost levels are our assumption. NMV's 58\,bp per month is an estimated total for stocks; our break-even is about \ncstarMonth\,bp per month. A3.}
 \end{frame}
 
 \begin{frame}{Coskewness and beta: no relation in industries}
@@ -568,10 +568,10 @@
     \begin{column}{0.35\textwidth}
       \card{scale}{Why different?}{Industries instead of stocks: narrow beta range, big and diversified, no micro-caps. FP's alpha comes largely from the stock cross-section.}
       \card{calendar}{Sample and betas}{Our sample is 14 years longer than FP's, with fewer assets in the early years; betas are monthly, simplified as set in the task.}
-      \card{tachometer}{Turnover}{Ours \ntoBaseYear\% is far above NMV's 214\%, with only 49 assets and rank weights; the OLS version has \nolsToYear\,\%.}
+      \card{tachometer}{Turnover}{NMV average buys and sells (214\%); we add them (\ntoBaseYear\,\%, OLS \nolsToYear\,\%). Not comparable.}
     \end{column}
     \begin{column}{0.62\textwidth}
-      \tabsrc{tab_check.tex}{Papers: FP Table 3 (stocks 1926--2012), NMV (1968--2019), SWZ Tables I, III. Ours: 49 industries.}
+      \tabsrc{tab_check.tex}{Papers: FP Table 3 (stocks 1926--2012), NMV (1968--2019), SWZ Tables I, III. Ours: 49 industries. Costs: NMV's is an estimated total; ours is the break-even, per month at our turnover.}
     \end{column}
   \end{columns}
 \end{frame}

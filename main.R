@@ -369,9 +369,9 @@ top <- rbind(ind_tab[1:5], ind_tab[(.N - 4):.N])
 tex(data.table(Industry = top$ind, `Avg FP beta` = f2(top$b_fp), `Avg OLS beta` = f2(top$b_ols), `Avg coskew.` = f2(top$cs, 3), `Avg BAB weight` = f2(top$w, 3)), "tab_ind.tex")
 
 # our numbers vs the papers (check values from the literature summary)
-tex(data.table(Item = c("BAB Sharpe ratio", "BAB CAPM alpha, \\%/m", "Ex post beta of BAB", "Annual turnover", "Break-even cost / cost estimate, bp/m", "CAPM alpha with vs without coskewness factor, bp/m"),
-               `Paper` = c("0.78 (FP, stocks); 0.48 (NMV, VW)", "0.73 (FP); 0.24 FF5 (NMV)", "0.06 (FP)", "214\\% (NMV)", "58 (NMV costs)", "33 vs 125 (SWZ, options)"),
-               `Ours` = c(f2(bab_row$sr), f2(bab_row$a_capm), f2(bab_row$beta), paste0(f2(12 * t3$to[1] * 100, 0), "\\%"), paste0(f2(t3$c_star[1], 0), " (break-even)"), paste0(f2(100 * a_cs$alpha[1], 0), " vs ", f2(100 * a_no$alpha[1], 0)))), "tab_check.tex", c("l", "l", "l"))
+tex(data.table(Item = c("BAB Sharpe ratio", "BAB CAPM alpha, \\%/m", "Ex post beta of BAB", "Annual turnover", "Trading cost, bp per month", "CAPM alpha with vs without coskewness factor, bp/m"),
+               `Paper` = c("0.78 (FP, stocks); 0.48 (NMV, VW)", "0.73 (FP); 0.24 FF5 (NMV)", "0.06 (FP)", "214\\% (NMV, average of buys and sells)", "58 (NMV, estimated total, stocks)", "33 vs 125 (SWZ, options)"),
+               `Ours` = c(f2(bab_row$sr), f2(bab_row$a_capm), f2(bab_row$beta), paste0(f2(12 * t3$to[1] * 100, 0), "\\% (buys plus sells)"), paste0(f2(t3$c_star[1] * t3$to[1], 0), " (at break-even of ", f2(t3$c_star[1], 0), " bp per unit of turnover)"), paste0(f2(100 * a_cs$alpha[1], 0), " vs ", f2(100 * a_no$alpha[1], 0)))), "tab_check.tex", c("l", "l", "l"))
 
 # numbers.tex: macro names without digits
 nm <- c(nObs = nrow(dm), nFirst = mo[fs], nLast = mo[n], nInd = k, nMin = min(ne[ne > 0]), nMax = max(ne),
@@ -387,7 +387,7 @@ nm <- c(nObs = nrow(dm), nFirst = mo[fs], nLast = mo[n], nInd = k, nMin = min(ne
         simRmseOLS = f2(sm[est == "OLS" & psi_pct == 0, rmse], 3), simRmseFP = f2(sm[est == "FP" & psi_pct == 0, rmse], 3),
         csCorrFP = f2(cr$mean[1], 3), csCorrOLS = f2(cr$mean[3], 3), csFactMean = f2(csx$mean, 2), csFactT = f2(csx$t_mean), csFactSR = f2(csx$sr),
         csAlphaWith = f2(a_cs$alpha[1]), csAlphaWithT = f2(a_cs$t_alpha[1]), csAlphaFiveWith = f2(a_cs$alpha[3]), csAlphaFiveWithT = f2(a_cs$t_alpha[3]), csLoad = f2(a_cs$ctrl[1]), csLoadT = f2(a_cs$t_ctrl[1]),
-        toBase = f2(t3$to[1]), toBaseYear = f2(1200 * t3$to[1], 0), toOls = f2(t3$to[5]), toEw = f2(t3$to[2]), cstarBase = f2(t3$c_star[1], 0), cstarApprox = f2(t3$c_approx[1], 0), cstarOls = f2(t3$c_star[5], 0), cstarEw = f2(t3$c_star[2], 0),
+        toBase = f2(t3$to[1]), toBaseYear = f2(1200 * t3$to[1], 0), toOls = f2(t3$to[5]), toEw = f2(t3$to[2]), cstarBase = f2(t3$c_star[1], 0), cstarMonth = f2(t3$c_star[1] * t3$to[1], 0), cstarApprox = f2(t3$c_approx[1], 0), cstarOls = f2(t3$c_star[5], 0), cstarEw = f2(t3$c_star[2], 0),
         cstarThird = f2(t3$c_star[3], 0), cstarMkt = f2(t3$c_star[4], 0), cstarAll = f2(t3$c_star[6], 0),
         toBeta = f2(t3$b_to[1], 3), toAlphaTO = f2(t3$a_to[1], 3), toMean = f2(t3$mean_to[1], 3))
 for (v in names(vars)) { z <- t3[variant == vn[v]]; id <- c(base = "Base", ew = "Ew", third = "Third", mkt = "Mkt", ols = "Ols", all = "All")[v]
